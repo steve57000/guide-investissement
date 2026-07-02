@@ -90,6 +90,22 @@ function verifySitePages() {
     }
   }
 
+  const ignoredContentPages = new Set([]);
+  const contentPages = walk(fromRoot('src/content/pages'))
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => path.basename(file, '.md'))
+    .filter((slug) => !ignoredContentPages.has(slug));
+
+  for (const slug of contentPages) {
+    if (!pageHrefs.has(slug)) {
+      fail(`Pages: fichier orphelin src/content/pages/${slug}.md absent de src/data/sitePages.ts.`);
+    }
+  }
+
+  if (!pageHrefs.has('enveloppes')) {
+    fail('Pages: la page enveloppes doit être référencée dans src/data/sitePages.ts.');
+  }
+
   for (const page of sitePages) {
     assertNonEmpty(page.title, `Pages: titre vide pour href "${page.href}".`);
     assertNonEmpty(page.description, `Pages: description vide pour "${page.href}".`);
