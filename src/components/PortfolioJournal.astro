@@ -41,7 +41,8 @@
   </div>
 </section>
 
-<script is:inline>
+<script>
+  import { trackEvent } from '../utils/analytics';
   const storageKey = 'guide-investissement-portfolio-journal';
   const fields = ['date', 'type', 'amount', 'asset', 'platform', 'comment'];
   const form = document.querySelector('[data-journal-form]');
@@ -164,11 +165,13 @@
     const rows = loadRows();
     const header = ['Date', 'Action', 'Montant', 'Support', 'Plateforme', 'Commentaire'];
     const lines = [header, ...rows.map((row) => fields.map((field) => row[field]))].map((line) => line.map(csvEscape).join(';'));
+    trackEvent('journal_export', { page: window.location.pathname, format: 'csv' });
     download(`\uFEFF${lines.join('\r\n')}`, 'journal-investissement.csv', 'text/csv;charset=utf-8');
     showFeedback('Export CSV généré.', 'ok');
   });
 
   exportJsonButton?.addEventListener('click', () => {
+    trackEvent('journal_export', { page: window.location.pathname, format: 'json' });
     download(JSON.stringify(loadRows(), null, 2), 'journal-investissement.json', 'application/json;charset=utf-8');
     showFeedback('Export JSON généré.', 'ok');
   });

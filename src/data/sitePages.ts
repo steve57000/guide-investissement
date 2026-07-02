@@ -1,4 +1,4 @@
-export type SitePageCategory = 'Principal' | 'Bases' | 'Méthode' | 'Suivi' | 'Fiscalité' | 'Outils';
+export type SitePageCategory = 'Principal' | 'Bases' | 'Méthode' | 'Suivi' | 'Fiscalité' | 'Outils' | 'Vie privée';
 
 export type SitePage = {
   title: string;
@@ -8,7 +8,7 @@ export type SitePage = {
   keywords: string[];
 };
 
-export const siteCategories: SitePageCategory[] = ['Principal', 'Bases', 'Méthode', 'Suivi', 'Fiscalité', 'Outils'];
+export const siteCategories: SitePageCategory[] = ['Principal', 'Bases', 'Méthode', 'Suivi', 'Fiscalité', 'Outils', 'Vie privée'];
 
 export const sitePages: SitePage[] = [
   { title: 'Accueil', href: '', category: 'Principal', description: 'Point d’entrée du guide, avec les raccourcis vers la méthode, les simulations et les pages clés.', keywords: ['home', 'guide', 'investissement', 'débuter'] },
@@ -44,4 +44,5 @@ export const sitePages: SitePage[] = [
   { title: 'Export PDF', href: 'export-pdf', category: 'Outils', description: 'Page de préparation pour imprimer ou exporter le guide au format PDF.', keywords: ['PDF', 'export', 'impression', 'guide'] },
   { title: 'Plan du site', href: 'plan-du-site', category: 'Outils', description: 'Carte complète des pages du guide, classées par grandes catégories.', keywords: ['plan', 'site', 'navigation', 'sitemap'] },
   { title: 'Recherche', href: 'recherche', category: 'Outils', description: 'Recherche interne côté navigateur par titre, catégorie, description et mots-clés.', keywords: ['recherche', 'navigation', 'moteur', 'interne'] },
+  { title: 'Confidentialité', href: 'confidentialite', category: 'Vie privée', description: 'Règles de confidentialité du guide éducatif : données locales, simulateurs sans transmission et mesure anonyme.', keywords: ['confidentialité', 'vie privée', 'analytics', 'données locales'] },
 ];

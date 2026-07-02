@@ -21,6 +21,7 @@
 
   <script>
     import { buildWizardRecommendation } from '../utils/wizard';
+    import { trackEvent } from '../utils/analytics';
 
     const root = document.querySelector('[data-start-wizard]');
     if (root) {
@@ -34,6 +35,7 @@
       ];
 
       const answers = {};
+      let hasTrackedStart = false;
       let current = 0;
       const questionCard = root.querySelector('[data-question-card]');
       const resultCard = root.querySelector('[data-result-card]');
@@ -86,6 +88,7 @@
         const rows = assetRows(recommendation);
         const hasCryptoAllocation = recommendation.bitcoin > 0 || recommendation.ethereum > 0;
 
+        trackEvent('assistant_complete', { page: window.location.pathname, resultType: hasCryptoAllocation ? 'with_optional_crypto' : 'core_path' });
         questionCard.classList.add('is-hidden');
         resultCard.classList.remove('is-hidden');
         stepLabel.textContent = 'Résultat';
@@ -116,6 +119,10 @@
       root.addEventListener('click', (event) => {
         const answerButton = event.target.closest('[data-answer]');
         if (answerButton) {
+          if (!hasTrackedStart) {
+            hasTrackedStart = true;
+            trackEvent('assistant_start', { page: window.location.pathname });
+          }
           answers[questions[current].id] = answerButton.dataset.answer;
           if (current < questions.length - 1) { current += 1; renderQuestion(); } else { buildResult(); }
         }

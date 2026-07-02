@@ -136,7 +136,8 @@ const structuredData = [...globalJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : [j
         </nav>
       </div>
     </footer>
-    <script is:inline>
+    <script>
+      import { trackEvent } from '../utils/analytics';
       const navRoot = document.querySelector('[data-main-nav]');
       const navToggle = document.querySelector('[data-nav-toggle]');
       const navMenu = document.querySelector('[data-nav-menu]');
@@ -220,6 +221,10 @@ const structuredData = [...globalJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : [j
           if (!didDrag && Math.hypot(deltaX, deltaY) < dragThreshold) return;
           if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
           didDrag = true;
+          if (!sessionStorage.getItem('guide-investissement-table-drag-scroll-tracked')) {
+            sessionStorage.setItem('guide-investissement-table-drag-scroll-tracked', 'true');
+            trackEvent('table_drag_scroll', { page: window.location.pathname, tableType: 'responsive_table' });
+          }
           container.classList.add('is-dragging');
           container.setPointerCapture?.(event.pointerId);
           container.scrollLeft = startScrollLeft - deltaX;
@@ -247,10 +252,25 @@ const structuredData = [...globalJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : [j
         const toggleBackToTop = () => {
           backToTopButton.classList.toggle('is-visible', window.scrollY > 500);
         };
-        backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        backToTopButton.addEventListener('click', () => {
+          trackEvent('back_to_top_click', { page: window.location.pathname });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
         toggleBackToTop();
         window.addEventListener('scroll', toggleBackToTop, { passive: true });
       }
+
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest?.('a[href^="http://"], a[href^="https://"]');
+        if (!link) return;
+        if (link.closest('.evidence-list')) {
+          trackEvent('evidence_source_click', { page: window.location.pathname, sourceType: 'evidence' });
+          return;
+        }
+        if (link.closest('.source-list') || link.closest('.glossary-meta')) {
+          trackEvent('source_click', { page: window.location.pathname, sourceType: 'official_or_documentary' });
+        }
+      });
 
     </script>
   </body>

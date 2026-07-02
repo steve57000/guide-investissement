@@ -46,6 +46,19 @@ Les imports JSON sont normalisés avant sauvegarde pour éviter les formats inat
 
 Les allocations mensuelles pédagogiques sont centralisées dans `src/data/allocations.ts`. Les pages et composants doivent réutiliser ces données dès que possible afin d’éviter les incohérences entre l’accueil, le plan d’action, l’assistant, les simulations, la FAQ et le portefeuille type.
 
+
+## Mesure d’audience et vie privée
+
+La base de mesure d’audience est privacy-first et désactivée par défaut : `src/utils/analytics.ts` ne fait rien tant qu’aucun outil compatible n’est exposé côté navigateur. Aucun cookie n’est posé par défaut et aucune donnée personnelle n’est nécessaire pour utiliser le guide.
+
+Le registre `src/data/analyticsEvents.ts` documente les événements autorisés, leurs propriétés filtrées et la règle de non-collecte associée. Les montants saisis, noms de plateformes personnelles, réponses détaillées de l’assistant, adresses, contacts et données de portefeuille ne doivent pas être envoyés.
+
+Pour brancher plus tard Plausible ou Umami sur GitHub Pages, il faudra ajouter leur script statique dans le layout et exposer seulement une fonction compatible (`window.plausible` ou un adaptateur équivalent) sans changer le principe : événements agrégés, propriétés minimales, pas de cookies par défaut et aucune donnée sensible. Mesurer l’usage avant toute monétisation permet d’identifier les pages et outils réellement utiles, au lieu de créer des fonctionnalités payantes sans preuve d’intérêt.
+
+## Stratégie gratuite / premium
+
+Le guide principal doit rester gratuit. Une éventuelle monétisation future ne doit pas créer de paywall sur le contenu éducatif : elle peut seulement concerner des outils avancés, exports, tableaux de bord enrichis, alertes, scénarios personnalisés ou améliorations de confort d’utilisation. Aucun paywall n’est créé maintenant.
+
 ## Déploiement GitHub Pages
 
 Le site est configuré pour GitHub Pages avec :

@@ -76,7 +76,8 @@ const glossaryJsonLd = {
     </section>
     <p class="muted" data-glossary-empty hidden>Aucun terme ne correspond à ce filtre.</p>
   </article>
-  <script is:inline>
+  <script>
+    import { trackEvent } from '../utils/analytics';
     const searchInput = document.querySelector('[data-glossary-search]');
     const categoryButtons = Array.from(document.querySelectorAll('[data-glossary-category]'));
     const cards = Array.from(document.querySelectorAll('[data-glossary-card]'));
@@ -97,11 +98,19 @@ const glossaryJsonLd = {
       if (emptyState) emptyState.hidden = visibleCount !== 0;
     };
 
-    searchInput?.addEventListener('input', updateGlossary);
+    let glossarySearchTracked = false;
+    searchInput?.addEventListener('input', () => {
+      if (!glossarySearchTracked) {
+        glossarySearchTracked = true;
+        trackEvent('glossary_search', { page: window.location.pathname, interaction: 'search_input' });
+      }
+      updateGlossary();
+    });
     categoryButtons.forEach((button) => {
       button.addEventListener('click', () => {
         activeCategory = button.dataset.glossaryCategory ?? 'all';
         categoryButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        trackEvent('glossary_search', { page: window.location.pathname, interaction: 'category_filter' });
         updateGlossary();
       });
     });
