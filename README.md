@@ -115,3 +115,5 @@ Le guide ajoute une couche de traçabilité pour distinguer les faits officiels,
 - `npm run verify:site` contrôle la cohérence des pages, sources, claims, liens, formulations sensibles et données structurées.
 - `npm run test` lance les contrôles automatisés du projet.
 - `npm run build` vérifie que le site Astro compile correctement.
+- Les tableaux horizontaux sont utilisables à la barre de scroll, au clavier, en tactile natif et par clic-glisser à la souris.
+- Tout tableau horizontal doit rester dans un wrapper reconnu (`.table-wrap` ou variante dédiée) afin de préserver le responsive, le drag-scroll et les contrôles qualité.

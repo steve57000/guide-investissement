@@ -85,6 +85,7 @@ const hasActiveUnderstandLink = understandNav.some(([href]) => isActive(href));
       </div>
     </nav>
     <main class="container"><slot /></main>
+    <button class="back-to-top" type="button" aria-label="Revenir en haut de page" data-back-to-top>↑</button>
     <footer class="footer">
       <div class="container footer-inner">
         <p>Contenu éducatif uniquement : ne constitue pas un conseil financier personnalisé. Sources à compléter avec documents officiels avant toute décision.</p>
@@ -131,6 +132,84 @@ const hasActiveUnderstandLink = understandNav.some(([href]) => isActive(href));
           if (!navRoot.contains(event.target)) setMenuOpen(false);
         });
       }
+
+      const scrollContainers = Array.from(document.querySelectorAll('.table-wrap, .platform-table-wrap, .etf-table-wrap, .crypto-risk-table__wrap, .simulator-table-wrap, .journal-table-wrap, .objectifs-table-wrap'));
+      const interactiveSelector = 'a, button, input, select, textarea, summary, label';
+      const dragThreshold = 6;
+
+      const updateScrollHints = () => {
+        scrollContainers.forEach((container) => {
+          const hasHorizontalScroll = container.scrollWidth > container.clientWidth + 1;
+          container.classList.toggle('has-horizontal-scroll', hasHorizontalScroll);
+        });
+      };
+
+      scrollContainers.forEach((container) => {
+        let pointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let startScrollLeft = 0;
+        let didDrag = false;
+        let pressedInteractive = false;
+
+        const canDrag = () => container.scrollWidth > container.clientWidth + 1;
+        const endDrag = () => {
+          if (pointerId !== null && container.hasPointerCapture?.(pointerId)) {
+            container.releasePointerCapture(pointerId);
+          }
+          pointerId = null;
+          container.classList.remove('is-dragging');
+        };
+
+        container.addEventListener('pointerdown', (event) => {
+          if (event.button !== 0 || event.pointerType === 'touch' || !canDrag()) return;
+          pointerId = event.pointerId;
+          startX = event.clientX;
+          startY = event.clientY;
+          startScrollLeft = container.scrollLeft;
+          didDrag = false;
+          pressedInteractive = Boolean(event.target.closest?.(interactiveSelector));
+        });
+
+        container.addEventListener('pointermove', (event) => {
+          if (pointerId !== event.pointerId || !canDrag()) return;
+          const deltaX = event.clientX - startX;
+          const deltaY = event.clientY - startY;
+          if (!didDrag && Math.hypot(deltaX, deltaY) < dragThreshold) return;
+          if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
+          didDrag = true;
+          container.classList.add('is-dragging');
+          container.setPointerCapture?.(event.pointerId);
+          container.scrollLeft = startScrollLeft - deltaX;
+          event.preventDefault();
+        });
+
+        container.addEventListener('pointerup', endDrag);
+        container.addEventListener('pointercancel', endDrag);
+        container.addEventListener('lostpointercapture', endDrag);
+        container.addEventListener('click', (event) => {
+          if (didDrag && pressedInteractive) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          didDrag = false;
+          pressedInteractive = false;
+        }, true);
+      });
+
+      updateScrollHints();
+      window.addEventListener('resize', updateScrollHints);
+
+      const backToTopButton = document.querySelector('[data-back-to-top]');
+      if (backToTopButton) {
+        const toggleBackToTop = () => {
+          backToTopButton.classList.toggle('is-visible', window.scrollY > 500);
+        };
+        backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        toggleBackToTop();
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+      }
+
     </script>
   </body>
 </html>
