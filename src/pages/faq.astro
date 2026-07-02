@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 
 const faqs = [
   ['Est-ce grave de commencer avec seulement 50 €/mois ?', 'Non. L’essentiel est de commencer avec un montant durable, sans fragiliser le budget ni l’épargne de sécurité. Un petit versement régulier aide à installer l’habitude avant d’augmenter plus tard.'],
@@ -12,7 +14,7 @@ const faqs = [
   ['Que faire si je ne veux pas de crypto ?', 'C’est une option parfaitement cohérente. Une stratégie peut rester centrée sur l’épargne de sécurité, le PEA et un ETF Monde, sans crypto. La simplicité est souvent un avantage.'],
   ['Est-ce qu’un ETF Monde suffit ?', 'Pour beaucoup de débutants, un ETF Monde peut constituer un cœur très simple et diversifié. Il faut tout de même comprendre l’indice suivi, les frais, la devise, la réplication et les risques de marché.'],
   ['Quand ajouter du S&P 500 ou du Nasdaq ?', 'Seulement après avoir compris que cela augmente l’exposition aux États-Unis et souvent aux grandes valeurs technologiques. Ce n’est pas indispensable si l’ETF Monde répond déjà à l’objectif.'],
-  ['Combien garder en épargne de sécurité ?', 'Un repère courant est de garder plusieurs mois de dépenses essentielles disponibles. Le montant dépend de la stabilité des revenus, des charges, des personnes à charge et des dépenses prévues.'],
+  ['Combien garder en épargne de sécurité ?', 'Un repère courant est de garder plusieurs mois de dépenses essentielles disponibles. Le montant dépend de la stabilité des revenus, des charges, des personnes à charge et des dépenses prévues. La page Épargne de sécurité détaille les repères minimum, confortable et prudent.'],
   ['Est-ce que les simulations sont garanties ?', 'Non. Les simulations sont des hypothèses pédagogiques. Les rendements, les frais, l’inflation et la fiscalité réelle peuvent changer, et le capital investi peut baisser.'],
   ['Quand vendre ?', 'Il vaut mieux vendre selon une règle prévue à l’avance : objectif atteint, besoin réel, réduction progressive du risque ou changement durable de situation. Vendre par panique est rarement une bonne méthode.'],
   ['Comment éviter les erreurs fiscales ?', 'Conserver les relevés, IFU, exports CSV, justificatifs crypto et informations de comptes étrangers. En cas de doute, vérifier les sources officielles ou demander l’aide d’un professionnel.'],
@@ -25,6 +27,7 @@ const faqs = [
     <h1>FAQ investissement</h1>
     <p class="lead">Réponses courtes aux questions fréquentes d’un lecteur et d’un débutant qui veut investir progressivement sans confondre méthode, simulation et promesse.</p>
     <div class="callout attention"><strong>Cadre éducatif</strong><p>Cette FAQ est un contenu pédagogique. Elle ne constitue pas un conseil financier personnalisé, ni une recommandation réglementée d’achat, de vente ou d’ouverture de compte.</p></div>
+    <div class="actions"><a class="btn secondary" href={withBase('epargne-securite')}>Lire la page Épargne de sécurité</a></div>
 
     <section class="faq-list" aria-label="Questions fréquentes investissement">
       {faqs.map(([question, answer]) => (

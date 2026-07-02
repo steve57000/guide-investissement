@@ -20,7 +20,7 @@ Les montants officiels sont affichés depuis la table centralisée du site afin 
 <li><span class="badge badge-crypto">Option séparation propre</span> <strong>PEA pour ETF + plateforme crypto séparée</strong> : garder les ETF long terme dans l’enveloppe PEA et limiter la crypto à une petite poche indépendante, documentée et déclarée.</li>
 </ul></div>
 
-<div class="callout conseil"><strong>Conseil — ordre de priorité</strong><p>Avant d’investir, conserver une épargne de sécurité. Ensuite, automatiser le versement mensuel, documenter l’allocation et vérifier une fois par trimestre que les frais et l’enveloppe restent adaptés.</p></div>
+<div class="callout conseil"><strong>Conseil — ordre de priorité</strong><p>Avant d’investir, conserver une <a href="../epargne-securite">épargne de sécurité</a>. Ensuite, automatiser le versement mensuel, documenter l’allocation et vérifier une fois par trimestre que les frais et l’enveloppe restent adaptés.</p></div>
 
 ## Tableaux de simulation
 

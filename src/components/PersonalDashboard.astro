@@ -10,7 +10,7 @@
       <label>Versement mensuel (€)<input type="number" min="0" step="5" name="monthly" value="50" /></label>
       <label>Épargne de sécurité actuelle (€)<input type="number" min="0" step="50" name="safetyCurrent" value="0" /></label>
       <label>Objectif d’épargne de sécurité (€)<input type="number" min="0" step="50" name="safetyTarget" value="3000" /></label>
-      <label>Plateforme principale<input type="text" name="platform" value="N26 / Revolut" /></label>
+      <label>Plateforme principale<input type="text" name="platform" value="À renseigner" /></label>
       <label>Crypto<select name="crypto"><option value="non">Non</option><option value="oui">Oui</option></select></label>
       <label>Fréquence de suivi<select name="frequency"><option>Mensuel léger</option><option>Trimestriel complet</option><option>Annuel stratégique</option></select></label>
       <div class="dashboard-actions">
@@ -25,7 +25,7 @@
     <div class="personal-dashboard-grid">
       <article class="indicator-card"><span>Versement mensuel</span><strong data-out-monthly>50 €/mois</strong></article>
       <article class="indicator-card"><span>Épargne de sécurité</span><strong data-out-safety>0 € / 3 000 €</strong></article>
-      <article class="indicator-card"><span>Plateforme principale</span><strong data-out-platform>N26 / Revolut</strong></article>
+      <article class="indicator-card"><span>Plateforme principale</span><strong data-out-platform>À renseigner</strong></article>
       <article class="indicator-card"><span>Crypto</span><strong data-out-crypto>Non</strong></article>
       <article class="indicator-card"><span>Fréquence de suivi</span><strong data-out-frequency>Mensuel léger</strong></article>
     </div>
@@ -46,7 +46,7 @@
     const form = root.querySelector('[data-dashboard-form]');
     const importInput = root.querySelector('[data-dashboard-import]');
     const feedback = root.querySelector('[data-dashboard-feedback]');
-    const defaults = { monthly: 50, safetyCurrent: 0, safetyTarget: 3000, platform: 'N26 / Revolut', crypto: 'non', frequency: 'Mensuel léger' };
+    const defaults = { monthly: 50, safetyCurrent: 0, safetyTarget: 3000, platform: 'À renseigner', crypto: 'non', frequency: 'Mensuel léger' };
     const numericFields = ['monthly', 'safetyCurrent', 'safetyTarget'];
     const euro = (value) => `${Number(value || 0).toLocaleString('fr-FR')} €`;
     const toNumber = (value) => {

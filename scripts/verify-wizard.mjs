@@ -75,6 +75,12 @@ assert.match(joined([noSecurity.explanation, ...noSecurity.warnings, ...noSecuri
 assertAllocation(noSecurity, { etfMonde: 100, bitcoin: 0, ethereum: 0 });
 assertNoCrypto(noSecurity);
 
+const insufficientSecurity = recommendation({ security: 'En cours', crypto: 'Oui, petite poche BTC/ETH' });
+assert.match(insufficientSecurity.priority.toLowerCase(), /sécurité/);
+assert.match(joined([insufficientSecurity.explanation, ...insufficientSecurity.warnings, ...insufficientSecurity.nextActions]), /réserve de sécurité|épargne de sécurité|crypto est mise à 0/);
+assertAllocation(insufficientSecurity, { etfMonde: 100, bitcoin: 0, ethereum: 0 });
+assertNoCrypto(insufficientSecurity);
+
 const shortHorizon = recommendation({ horizon: 'moins de 5 ans', crypto: 'Oui, petite poche BTC/ETH' });
 assert.match(joined([shortHorizon.explanation, ...shortHorizon.warnings, ...shortHorizon.nextActions]), /volatil/);
 assertAllocation(shortHorizon, { etfMonde: 100, bitcoin: 0, ethereum: 0 });
