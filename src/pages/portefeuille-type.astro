@@ -1,4 +1,5 @@
 ---
+import EvidenceList from '../components/EvidenceList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataWarning from '../components/DataWarning.astro';
 import AllocationTable from '../components/AllocationTable.astro';
@@ -60,5 +61,6 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     <div class="table-wrap" role="region" aria-label="Faits à vérifier avant d’agir" tabindex="0">
       <table><thead><tr><th>Sujet</th><th>Vérification concrète</th></tr></thead><tbody><tr><td>PEA</td><td>Conditions d’ouverture, ETF éligibles, frais, plafond, fiscalité et documents annuels</td></tr><tr><td>ETF Monde</td><td>Indice suivi, frais courants, méthode de réplication, risques et document d’informations clés</td></tr><tr><td>Crypto</td><td>Plateforme, conservation, fiscalité, déclaration et risque de perte importante</td></tr><tr><td>Applications simples / néobanques</td><td>Pays de l’entité, comptes à déclarer, aide fiscale, IFU éventuel, disponibilité réelle dans l’application ; N26 et Revolut peuvent être des exemples à comparer.</td></tr></tbody></table>
     </div>
+    <EvidenceList page="portefeuille-type" />
   </article>
 </BaseLayout>

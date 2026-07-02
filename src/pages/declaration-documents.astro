@@ -1,4 +1,5 @@
 ---
+import EvidenceList from '../components/EvidenceList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataWarning from '../components/DataWarning.astro';
 import FiscalChecklist from '../components/FiscalChecklist.astro';
@@ -122,5 +123,6 @@ const documents = [
       <li><a href="https://support.n26.com/fr-fr" rel="noreferrer">N26 — support officiel</a></li>
       <li><a href="https://help.revolut.com/fr-FR/" rel="noreferrer">Revolut — aide officielle</a></li>
     </ul>
+    <EvidenceList page="declaration-documents" />
   </article>
 </BaseLayout>

@@ -1,0 +1,46 @@
+---
+import { claims } from '../data/claims';
+import { sources } from '../data/sources';
+
+type Props = { page: string; title?: string };
+const { page, title = 'Preuves, sources et points à vérifier' } = Astro.props;
+const pageClaims = claims.filter((claim) => claim.page === page);
+const sourceById = new Map(sources.map((source) => [source.id, source]));
+const labels = {
+  officiel: 'Officiel',
+  'source plateforme': 'Plateforme',
+  'hypothèse pédagogique': 'Hypothèse',
+  simulation: 'Simulation',
+  'à vérifier': 'À vérifier',
+};
+const className = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll(' ', '-');
+---
+{pageClaims.length > 0 && (
+  <section class="evidence-list" aria-labelledby={`evidence-${page}`}>
+    <h2 id={`evidence-${page}`}>{title}</h2>
+    <p class="muted">Cette section distingue les faits officiels, hypothèses pédagogiques, simulations et points qui doivent être revérifiés avant d’agir.</p>
+    <div class="evidence-grid">
+      {pageClaims.map((item) => (
+        <article class="evidence-card">
+          <div class="evidence-card__header">
+            <h3>{item.claim}</h3>
+            <span class={`badge evidence-badge evidence-${className(item.reliability)}`}>{labels[item.reliability]}</span>
+          </div>
+          <p class="muted small"><strong>Catégorie :</strong> {item.category}</p>
+          <dl>
+            <div><dt>Vérifiée le</dt><dd>{item.checkedAt}</dd></div>
+            <div><dt>Fréquence de revue</dt><dd>{item.reviewFrequency}</dd></div>
+          </dl>
+          <p><strong>Sources associées</strong></p>
+          <ul>
+            {item.sourceIds.map((sourceId) => {
+              const source = sourceById.get(sourceId);
+              return source ? <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a> <span class="muted">({source.organization})</span></li> : <li>{sourceId}</li>;
+            })}
+          </ul>
+          {item.notes && <p class="muted small">{item.notes}</p>}
+        </article>
+      ))}
+    </div>
+  </section>
+)}

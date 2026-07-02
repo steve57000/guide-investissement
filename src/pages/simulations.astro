@@ -1,4 +1,5 @@
 ---
+import EvidenceList from '../components/EvidenceList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataWarning from '../components/DataWarning.astro';
 import Simulator from '../components/Simulator.astro';
@@ -45,6 +46,7 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     </div>
 
     <div class="callout a-retenir"><strong>À retenir</strong><p>Une bonne simulation sert à préparer des décisions, pas à prédire l’avenir. Testez plusieurs hypothèses et gardez une marge de sécurité.</p></div>
+    <EvidenceList page="simulations" />
   </article>
   <section class="section"><Simulator /></section>
 </BaseLayout>

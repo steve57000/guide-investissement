@@ -1,4 +1,5 @@
 ---
+import EvidenceList from '../components/EvidenceList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataWarning from '../components/DataWarning.astro';
 import PlatformDecisionTable from '../components/PlatformDecisionTable.astro';
@@ -73,5 +74,6 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     </ul>
 
     <div class="callout conseil"><strong>Conclusion</strong><p>Pour le cœur long terme : privilégier un PEA clair, durable, avec ETF disponibles et documents fiscaux propres. N26 peut être réévalué car il propose désormais PEA/investissement selon éligibilité. Revolut peut rester une solution de découverte ou poche satellite. Trade Republic, BoursoBank, Fortuneo et Bourse Direct doivent être comparés sérieusement pour le PEA. Interactive Brokers est puissant mais moins adapté à un débutant.</p></div>
+    <EvidenceList page="choisir-plateforme" />
   </article>
 </BaseLayout>
