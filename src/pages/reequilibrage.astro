@@ -42,7 +42,8 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     <div class="callout conseil"><strong>Pour les baisses fortes</strong><p>La page <a href={withBase('scenarios-crise')}>Scénarios de crise</a> détaille les réactions possibles face à un ETF Monde à -10 %, -20 % ou -40 %, une chute crypto ou un besoin de liquidités.</p></div>
 
     <h2>Tableau de décision</h2>
-    <table>
+    <div class="table-wrap" role="region" aria-label="Tableau de décision de rééquilibrage" tabindex="0">
+      <table>
       <thead><tr><th>Situation</th><th>Action possible</th><th>Prudence</th></tr></thead>
       <tbody>
         <tr><td>Crypto au-dessus de la cible</td><td>Stopper les achats crypto et renforcer l’ETF Monde avec les nouveaux versements.</td><td>Éviter de vendre sans mesurer fiscalité, frais et risque réel.</td></tr>
@@ -51,7 +52,8 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
         <tr><td>Épargne de sécurité incomplète</td><td>Prioriser la réserve disponible.</td><td>Ne pas augmenter l’exposition aux actifs volatils.</td></tr>
         <tr><td>Écart faible avec la cible</td><td>Attendre la revue annuelle suivante.</td><td>Éviter les micro-ajustements inutiles.</td></tr>
       </tbody>
-    </table>
+      </table>
+    </div>
 
     <div class="callout attention"><strong>À retenir</strong><p>Vérifier une fois par an, privilégier les nouveaux versements, éviter les ventes inutiles, ne pas agir sous émotion et tenir compte de la fiscalité hors PEA.</p></div>
   </article>

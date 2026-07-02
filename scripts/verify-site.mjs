@@ -145,6 +145,36 @@ function walk(dir) {
   });
 }
 
+function lineNumber(content, index) {
+  return content.slice(0, index).split('\n').length;
+}
+
+function isTableWrapped(content, index) {
+  const before = content.slice(0, index).toLowerCase();
+  const lastDiv = before.lastIndexOf('<div');
+  const lastCloseDiv = before.lastIndexOf('</div>');
+  if (lastDiv === -1 || lastCloseDiv > lastDiv) return false;
+  const openingTagEnd = before.indexOf('>', lastDiv);
+  if (openingTagEnd === -1) return false;
+  const openingTag = before.slice(lastDiv, openingTagEnd + 1);
+  return /class=["'][^"']*table-wrap[^"']*["']/.test(openingTag);
+}
+
+function verifyTableWrappers() {
+  const files = ['src/pages', 'src/content/pages']
+    .flatMap((dir) => walk(fromRoot(dir)))
+    .filter((file) => /\.(astro|md)$/.test(file));
+
+  for (const file of files) {
+    const content = fs.readFileSync(file, 'utf8');
+    for (const match of content.matchAll(/<table\b/gi)) {
+      if (!isTableWrapped(content, match.index ?? 0)) {
+        fail(`Tableaux responsive: <table> sans wrapper .table-wrap proche dans ${rel(file)}:${lineNumber(content, match.index ?? 0)}.`);
+      }
+    }
+  }
+}
+
 function verifyInternalLinks() {
   const files = ['src/pages', 'src/content/pages', 'src/components'].flatMap((dir) => walk(fromRoot(dir))).filter((file) => /\.(astro|md|ts|tsx|js|jsx)$/.test(file));
   const patterns = [
@@ -196,6 +226,7 @@ verifySitePages();
 verifySources();
 verifyAllocations();
 verifyInternalLinks();
+verifyTableWrappers();
 verifyEtfs();
 verifyEtfPageLinks();
 verifyWorkflow();
