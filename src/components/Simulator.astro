@@ -34,6 +34,7 @@
   </div>
 </div>
 <script>
+  import { trackEvent } from '../utils/analytics';
   const root = document.querySelector('[data-simulator]');
   const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   function syncScenario(){
@@ -72,12 +73,14 @@
     root.querySelector('[data-bars]').innerHTML = points.map(p=>`<div class="bar" style="height:${Math.max(8,p.capital/max*100)}%"><span>${p.year}a</span></div>`).join('');
     root.querySelector('[data-output="rows"]').innerHTML = rows.map((row)=>`<tr><td>${row.year}</td><td>${euro.format(row.paid)}</td><td>${euro.format(row.capital)}</td><td>${euro.format(row.real)}</td><td>${euro.format(row.gain)}</td></tr>`).join('');
   }
-  root?.querySelector('[data-input="scenario"]')?.addEventListener('change', ()=>{ syncScenario(); calc(); });
+  const trackSimulationUse = (fieldType) => trackEvent('simulation_used', { page: window.location.pathname, fieldType });
+  root?.querySelector('[data-input="scenario"]')?.addEventListener('change', ()=>{ trackSimulationUse('scenario'); syncScenario(); calc(); });
   root?.querySelector('[data-input="rate"]')?.addEventListener('input', ()=>{
+    trackSimulationUse('hypothesis');
     const scenario = root.querySelector('[data-input="scenario"]');
     if (scenario) scenario.value = 'custom';
     calc();
   });
-  root?.querySelectorAll('input:not([data-input="rate"])').forEach((input)=>input.addEventListener('input', calc));
+  root?.querySelectorAll('input:not([data-input="rate"])').forEach((input)=>input.addEventListener('input', () => { trackSimulationUse('input'); calc(); }));
   syncScenario(); calc();
 </script>

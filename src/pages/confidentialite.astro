@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
+---
+<BaseLayout title="Confidentialité | Guide Investissement 2026–2055" description="Politique de confidentialité du guide éducatif : données locales, simulateurs sans transmission des montants, analytics anonymes et absence de conseil personnalisé.">
+  <article class="content-page prose">
+    <p class="eyebrow">Vie privée</p>
+    <h1>Confidentialité</h1>
+    <p class="lead">Guide Investissement 2026–2055 est un site éducatif gratuit. Il aide à comprendre des notions d’investissement long terme, sans fournir de conseil financier personnalisé ni recommandation réglementée.</p>
+
+    <section>
+      <h2>Données locales dans le navigateur</h2>
+      <p>Les outils interactifs peuvent utiliser le stockage local du navigateur pour conserver vos préférences, votre tableau de bord ou votre journal. Ces données restent sur votre appareil tant que vous ne les exportez pas vous-même.</p>
+      <p>Les imports et exports JSON/CSV sont déclenchés localement par l’utilisateur afin de faciliter la sauvegarde personnelle, sans backend ni compte utilisateur.</p>
+    </section>
+
+    <section>
+      <h2>Simulateurs et montants saisis</h2>
+      <p>Les simulateurs sont pédagogiques. Les montants, hypothèses, plateformes, commentaires ou données de portefeuille que vous saisissez ne doivent pas être transmis par la base analytics du site.</p>
+      <p>Les calculs s’exécutent côté navigateur et restent des exemples non garantis.</p>
+    </section>
+
+    <section>
+      <h2>Mesure d’audience privacy-first</h2>
+      <p>La mesure d’audience est désactivée par défaut. Si elle est activée plus tard, elle doit rester anonyme, agrégée, sans cookie par défaut et limitée à des événements techniques ou éditoriaux utiles : clic vers une source, usage global d’un outil, export local ou navigation.</p>
+      <p>Aucun montant saisi, adresse e-mail, nom, téléphone, portefeuille, plateforme personnelle ou réponse détaillée de l’assistant ne doit être envoyé.</p>
+    </section>
+
+    <section>
+      <h2>Limite éditoriale</h2>
+      <p>Le guide ne remplace pas un professionnel habilité. Avant toute décision financière, vérifiez les règles applicables, les frais, la fiscalité et les documents officiels.</p>
+      <p><a href={withBase('sources')}>Consulter les sources</a> et <a href={withBase('methodologie')}>la méthodologie</a>.</p>
+    </section>
+  </article>
+</BaseLayout>

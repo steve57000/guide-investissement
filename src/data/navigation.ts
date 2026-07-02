@@ -30,5 +30,6 @@ export const footerLinks: NavLink[] = [
   ['plan-du-site', 'Plan du site'],
   ['sources', 'Sources'],
   ['fiabilite', 'Fiabilité'],
+  ['confidentialite', 'Confidentialité'],
   ['export-pdf', 'Export PDF'],
 ];

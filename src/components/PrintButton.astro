@@ -2,8 +2,12 @@
 const { label = 'Imprimer cette page' } = Astro.props;
 ---
 <button class="btn print-button" type="button" data-print-button>{label}</button>
-<script is:inline>
+<script>
+  import { trackEvent } from '../utils/analytics';
   document.querySelectorAll('[data-print-button]').forEach((button) => {
-    button.addEventListener('click', () => window.print());
+    button.addEventListener('click', () => {
+      trackEvent('export_pdf_click', { page: window.location.pathname, label: button.textContent?.trim() || 'print' });
+      window.print();
+    });
   });
 </script>

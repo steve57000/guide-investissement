@@ -58,6 +58,8 @@ const { claims } = loadTs('src/data/claims.ts', ['claims']);
 const { allocations } = loadTs('src/data/allocations.ts', ['allocations']);
 const etfDataPath = fromRoot('src/data/etfs.ts');
 const etfs = fs.existsSync(etfDataPath) ? loadTs('src/data/etfs.ts', ['etfs']).etfs : null;
+const analyticsEventsPath = fromRoot('src/data/analyticsEvents.ts');
+const analyticsEvents = fs.existsSync(analyticsEventsPath) ? loadTs('src/data/analyticsEvents.ts', ['analyticsEvents']).analyticsEvents : null;
 
 const pageHrefs = new Set(sitePages.map((page) => page.href));
 
@@ -404,6 +406,36 @@ function verifyEtfPageLinks() {
   }
 }
 
+function verifyPrivacyAndAnalytics() {
+  if (!fs.existsSync(fromRoot('src/pages/confidentialite.astro'))) fail('Confidentialité: src/pages/confidentialite.astro est absent.');
+  if (!pageHrefs.has('confidentialite')) fail('Confidentialité: la page doit être référencée dans src/data/sitePages.ts.');
+  if (!footerLinks.some(([href]) => href === 'confidentialite')) fail('Confidentialité: la page doit être présente dans footerLinks.');
+
+  const analyticsPath = fromRoot('src/utils/analytics.ts');
+  if (!fs.existsSync(analyticsPath)) fail('Analytics: src/utils/analytics.ts est absent.');
+  else {
+    const content = fs.readFileSync(analyticsPath, 'utf8');
+    const externalUrlPattern = /https?:\/\//i;
+    if (externalUrlPattern.test(content)) fail('Analytics: src/utils/analytics.ts ne doit pas envoyer directement vers une URL externe codée en dur.');
+  }
+
+  if (!Array.isArray(analyticsEvents) || analyticsEvents.length === 0) {
+    fail('Analytics: src/data/analyticsEvents.ts est absent, vide ou invalide.');
+    return;
+  }
+
+  const forbidden = /^(amount|montant|email|name|nom|phone|telephone|wallet|adresse)$/i;
+  for (const event of analyticsEvents) {
+    assertNonEmpty(event?.id, 'Analytics: événement sans id.');
+    assertNonEmpty(event?.description, `Analytics: description absente pour "${event?.id || 'événement inconnu'}".`);
+    assertNonEmpty(event?.sensitiveDataPolicy, `Analytics: sensitiveDataPolicy absente pour "${event?.id || 'événement inconnu'}".`);
+    if (!Array.isArray(event?.allowedProperties)) fail(`Analytics: allowedProperties invalide pour "${event?.id || 'événement inconnu'}".`);
+    for (const property of event?.allowedProperties ?? []) {
+      if (forbidden.test(property)) fail(`Analytics: propriété sensible interdite "${property}" dans l'événement "${event.id}".`);
+    }
+  }
+}
+
 function verifyWorkflow() {
   const workflow = read('.github/workflows/deploy.yml');
   if (workflow.includes('enablement: true')) fail('Workflow: .github/workflows/deploy.yml contient encore "enablement: true".');
@@ -427,6 +459,7 @@ verifyCryptoOptionalLanguage();
 verifyStrongForbiddenPhrases();
 verifyEtfs();
 verifyEtfPageLinks();
+verifyPrivacyAndAnalytics();
 verifyWorkflow();
 
 for (const warning of warnings) console.warn(`⚠️  ${warning}`);

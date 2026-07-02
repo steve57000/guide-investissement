@@ -38,7 +38,8 @@
   </div>
 </section>
 
-<script is:inline>
+<script>
+  import { trackEvent } from '../utils/analytics';
   (() => {
     const root = document.querySelector('[data-personal-dashboard]');
     if (!root) return;
@@ -108,7 +109,11 @@
     try { writeForm(JSON.parse(localStorage.getItem(storageKey)) || defaults); } catch { writeForm(defaults); }
     form.addEventListener('input', render);
     form.addEventListener('change', render);
-    root.querySelector('[data-dashboard-export]').addEventListener('click', () => { download(JSON.stringify(read(), null, 2), 'parametres-tableau-de-bord.json'); showFeedback('Paramètres exportés.', 'ok'); });
+    root.querySelector('[data-dashboard-export]').addEventListener('click', () => {
+      trackEvent('dashboard_export', { page: window.location.pathname, format: 'json' });
+      download(JSON.stringify(read(), null, 2), 'parametres-tableau-de-bord.json');
+      showFeedback('Paramètres exportés.', 'ok');
+    });
     importInput.addEventListener('change', async () => {
       const file = importInput.files?.[0];
       if (!file) return;
@@ -118,8 +123,10 @@
         if (!data || !confirm('Remplacer les paramètres locaux du tableau de bord par ce fichier ?')) return;
         writeForm(data);
         render();
+        trackEvent('dashboard_import', { page: window.location.pathname, format: 'json', status: 'success' });
         showFeedback('Paramètres importés avec succès.', 'ok');
       } catch {
+        trackEvent('dashboard_import', { page: window.location.pathname, format: 'json', status: 'error' });
         showFeedback('Données importées invalides : choisir un export JSON du tableau de bord.', 'error');
       } finally {
         importInput.value = '';
