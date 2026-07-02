@@ -104,6 +104,10 @@ Une urgence est précisément la raison d’être de cette réserve. La bonne r�
 4. reconstituer la réserve avant d’accélérer à nouveau ;
 5. ajuster le montant cible si l’urgence révèle que la réserve était trop faible.
 
+## Après la réserve : choisir une enveloppe
+
+Une fois la réserve suffisamment cadrée, l’étape suivante consiste à choisir le bon contenant pour l’investissement : PEA, CTO, assurance-vie ou poche crypto séparée. La page [Enveloppes d’investissement](enveloppes) aide à distinguer livret de sécurité, support et enveloppe avant de choisir une plateforme.
+
 ## Quand commencer à investir en parallèle
 
 Investir en parallèle peut devenir raisonnable quand une base minimale existe, que le budget mensuel est stable et que l’argent investi n’est pas nécessaire à court terme.

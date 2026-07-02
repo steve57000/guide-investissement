@@ -14,13 +14,13 @@ order: 9
   <span class="badge badge-annual">Annuel</span>
 </div>
 
-<div class="actions"><a class="btn secondary" href="../faq">Lire la FAQ</a><a class="btn secondary" href="../epargne-securite">Épargne de sécurité</a><a class="btn secondary" href="../tableau-de-bord">Ouvrir le tableau de bord</a><a class="btn secondary" href="../sauvegarde-donnees">Sauvegarder les données locales</a></div>
+<div class="actions"><a class="btn secondary" href="../faq">Lire la FAQ</a><a class="btn secondary" href="../epargne-securite">Épargne de sécurité</a><a class="btn secondary" href="../enveloppes">Enveloppes</a><a class="btn secondary" href="../tableau-de-bord">Ouvrir le tableau de bord</a><a class="btn secondary" href="../sauvegarde-donnees">Sauvegarder les données locales</a></div>
 
 ## Étape 1 — Faire le point avant d’investir
 
 <span class="badge badge-priority">Priorité</span>
 
-Avant d’ouvrir une nouvelle enveloppe ou d’acheter un ETF, l’investisseur doit savoir quel argent peut vraiment être placé sur le long terme. L’objectif est d’éviter d’investir une somme qui pourrait être nécessaire dans quelques mois.
+Avant d’ouvrir une nouvelle <a href="../enveloppes">enveloppe d’investissement</a> ou d’acheter un ETF, l’investisseur doit savoir quel argent peut vraiment être placé sur le long terme. L’objectif est d’éviter d’investir une somme qui pourrait être nécessaire dans quelques mois.
 
 <ul class="checklist">
   <li>Épargne de sécurité existante, à cadrer avec la page <a href="../epargne-securite">Épargne de sécurité</a>.</li>

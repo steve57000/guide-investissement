@@ -8,6 +8,9 @@ order: 7
 
 ## Les grandes enveloppes à distinguer
 
+Pour une vue débutant avant fiscalité détaillée, lire aussi [Enveloppes d’investissement](enveloppes), qui compare PEA, CTO, assurance-vie, livrets et crypto.
+
+
 Un même ETF, une même action ou une même exposition au marché ne se déclarent pas de la même façon selon l’enveloppe utilisée.
 
 - **PEA** : enveloppe réglementée dédiée aux actions européennes et à certains fonds/ETF éligibles. La fiscalité dépend notamment de l’ancienneté du plan et des retraits. Les conditions, plafonds, conséquences des retraits et prélèvements sociaux sont à vérifier sur Service-Public.fr et impots.gouv.fr.
