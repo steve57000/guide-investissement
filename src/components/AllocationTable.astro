@@ -1,7 +1,7 @@
 ---
-import { allocations, steveAllocations } from '../data/allocations';
+import { allocations, typePortfolioAllocations } from '../data/allocations';
 const { variant = 'full' } = Astro.props;
-const rows = variant === 'steve' ? steveAllocations : allocations;
+const rows = variant === 'type' ? typePortfolioAllocations : allocations;
 const euro = (value: number) => `${value.toLocaleString('fr-FR')} €`;
 const pct = (value: number) => `${value.toLocaleString('fr-FR')} %`;
 ---

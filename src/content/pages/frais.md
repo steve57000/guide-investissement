@@ -30,7 +30,7 @@ Les frais ne sont pas seulement une ligne sur un relevé : ils réduisent le mon
 
 ## Frais de courtage
 
-Les frais de courtage sont prélevés lors de l’achat ou de la vente. Ils peuvent être fixes, proportionnels ou mixtes. Pour Steve, ils sont particulièrement sensibles sur les petits versements mensuels : un coût fixe pèse davantage sur 50 € que sur 500 €.
+Les frais de courtage sont prélevés lors de l’achat ou de la vente. Ils peuvent être fixes, proportionnels ou mixtes. Pour un investisseur débutant, ils sont particulièrement sensibles sur les petits versements mensuels : un coût fixe pèse davantage sur 50 € que sur 500 €.
 
 Exemples pédagogiques, sans supposer une plateforme précise :
 
@@ -44,11 +44,11 @@ Exemples pédagogiques, sans supposer une plateforme précise :
 
 </div>
 
-<div class="callout conseil"><strong>Conseil</strong><p>Si les frais fixes sont élevés pour un petit ordre, Steve peut comparer l’investissement programmé, regrouper les versements tous les deux ou trois mois, ou choisir un courtier dont la grille est plus adaptée. Les montants précis restent à vérifier dans la brochure tarifaire officielle.</p></div>
+<div class="callout conseil"><strong>Conseil</strong><p>Si les frais fixes sont élevés pour un petit ordre, l’investisseur peut comparer l’investissement programmé, regrouper les versements tous les deux ou trois mois, ou choisir un courtier dont la grille est plus adaptée. Les montants précis restent à vérifier dans la brochure tarifaire officielle.</p></div>
 
 ## Frais de gestion des ETF / TER
 
-Le TER ou les frais courants d’un ETF sont intégrés dans le fonds. Steve ne reçoit pas forcément un prélèvement séparé : la performance publiée est simplement diminuée des frais internes du produit.
+Le TER ou les frais courants d’un ETF sont intégrés dans le fonds. l’investisseur ne reçoit pas forcément un prélèvement séparé : la performance publiée est simplement diminuée des frais internes du produit.
 
 À vérifier dans le DIC/KID et la fiche émetteur :
 
@@ -63,7 +63,7 @@ Le TER ou les frais courants d’un ETF sont intégrés dans le fonds. Steve ne 
 
 Les frais de change apparaissent quand la plateforme convertit des euros vers une autre devise, ou quand un produit est acheté sur une place étrangère. Ils peuvent être explicites ou intégrés dans un taux moins favorable.
 
-Pour Steve, le piège est de regarder seulement le courtage. Une opération à courtage faible peut coûter davantage si le change ou le spread est défavorable. Si le taux appliqué n’est pas clairement expliqué, noter : **à vérifier dans la brochure tarifaire officielle**.
+Pour un investisseur débutant, le piège est de regarder seulement le courtage. Une opération à courtage faible peut coûter davantage si le change ou le spread est défavorable. Si le taux appliqué n’est pas clairement expliqué, noter : **à vérifier dans la brochure tarifaire officielle**.
 
 ## Spread : le frais invisible
 
@@ -77,7 +77,7 @@ Certaines offres peuvent facturer un abonnement, une option de marché, une tenu
 
 ## Frais de transfert et de sortie
 
-Les frais de transfert sont souvent découverts trop tard : transfert PEA, changement de courtier, clôture de compte, retrait de crypto vers wallet, virement international ou sortie d’un produit. Steve doit les connaître avant de centraliser un gros montant.
+Les frais de transfert sont souvent découverts trop tard : transfert PEA, changement de courtier, clôture de compte, retrait de crypto vers wallet, virement international ou sortie d’un produit. l’investisseur doit les connaître avant de centraliser un gros montant.
 
 Checklist rapide :
 
@@ -93,11 +93,11 @@ Checklist rapide :
 
 La crypto peut cumuler plusieurs couches : frais d’achat, spread, conversion EUR/crypto, frais de réseau, retrait on-chain, carte bancaire, staking, conservation ou service. L’affichage “0 € de commission” ne suffit donc pas.
 
-<div class="callout attention"><strong>Attention crypto</strong><p>Avant tout achat crypto, Steve doit regarder le montant net reçu, le prix de marché comparable, le coût de retrait et la fiscalité. Si une information n’est pas clairement documentée : à vérifier dans la brochure tarifaire officielle ou les conditions crypto de la plateforme.</p></div>
+<div class="callout attention"><strong>Attention crypto</strong><p>Avant tout achat crypto, l’investisseur doit regarder le montant net reçu, le prix de marché comparable, le coût de retrait et la fiscalité. Si une information n’est pas clairement documentée : à vérifier dans la brochure tarifaire officielle ou les conditions crypto de la plateforme.</p></div>
 
 ## Pourquoi “0 € de frais” ne veut pas toujours dire gratuit
 
-Une plateforme peut afficher 0 € de frais de courtage tout en ayant d’autres sources de coût : spread, frais de change, abonnement, prix d’exécution, frais de retrait, frais de transfert ou rémunération indirecte. Cela ne veut pas dire que l’offre est mauvaise ; cela veut dire que Steve doit comparer le coût complet.
+Une plateforme peut afficher 0 € de frais de courtage tout en ayant d’autres sources de coût : spread, frais de change, abonnement, prix d’exécution, frais de retrait, frais de transfert ou rémunération indirecte. Cela ne veut pas dire que l’offre est mauvaise ; cela veut dire que l’investisseur doit comparer le coût complet.
 
 <div class="callout a-retenir"><strong>À retenir</strong><p>La question n’est pas “est-ce annoncé gratuit ?”, mais “combien coûte l’opération complète, de l’entrée à la sortie, avec les documents fiscaux nécessaires ?”.</p></div>
 
@@ -121,7 +121,7 @@ Hypothèse purement pédagogique : versements mensuels réguliers, rendement bru
 
 </div>
 
-<div class="callout conseil"><strong>Conseil</strong><p>Steve ne doit pas chercher le moins cher à tout prix. Il doit choisir une plateforme assez peu coûteuse, mais surtout claire, durable, compatible PEA/CTO selon son besoin, avec des ETF adaptés et des documents fiscaux exploitables.</p></div>
+<div class="callout conseil"><strong>Conseil</strong><p>l’investisseur ne doit pas chercher le moins cher à tout prix. Il doit choisir une plateforme assez peu coûteuse, mais surtout claire, durable, compatible PEA/CTO selon son besoin, avec des ETF adaptés et des documents fiscaux exploitables.</p></div>
 
 ## Checklist avant d’acheter
 

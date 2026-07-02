@@ -4,7 +4,7 @@ description: Checklist concrète pour passer de N26/Revolut à une stratégie lo
 order: 9
 ---
 
-<div class="callout attention"><strong>Cadre important</strong><p>Cette page est un support pédagogique et prudent. Elle ne constitue pas un conseil financier réglementé : Steve doit vérifier les frais, la fiscalité, l’éligibilité des ETF et sa situation personnelle avant toute décision.</p></div>
+<div class="callout attention"><strong>Cadre important</strong><p>Cette page est un support pédagogique et prudent. Elle ne constitue pas un conseil financier réglementé : l’investisseur doit vérifier les frais, la fiscalité, l’éligibilité des ETF et sa situation personnelle avant toute décision.</p></div>
 
 <div class="action-badges">
   <span class="badge badge-priority">Priorité</span>
@@ -20,7 +20,7 @@ order: 9
 
 <span class="badge badge-priority">Priorité</span>
 
-Avant d’ouvrir une nouvelle enveloppe ou d’acheter un ETF, Steve doit savoir quel argent peut vraiment être placé sur le long terme. L’objectif est d’éviter d’investir une somme qui pourrait être nécessaire dans quelques mois.
+Avant d’ouvrir une nouvelle enveloppe ou d’acheter un ETF, l’investisseur doit savoir quel argent peut vraiment être placé sur le long terme. L’objectif est d’éviter d’investir une somme qui pourrait être nécessaire dans quelques mois.
 
 <ul class="checklist">
   <li>Épargne de sécurité existante.</li>
@@ -41,7 +41,7 @@ N26 et Revolut peuvent être utiles, mais leur simplicité ne doit pas devenir l
 - N26 peut être conservé si son PEA, ses ETF, ses frais et son aide fiscale sont validés.
 - Revolut peut rester utile pour découvrir ou pour une petite poche satellite.
 - La simplicité de l’application ne suffit pas : il faut aussi regarder les frais, les conditions, l’export des documents et la solidité du cadre fiscal.
-- Steve doit vérifier les documents fiscaux, les éventuels comptes étrangers, l’IFU ou l’aide déclarative proposée.
+- l’investisseur doit vérifier les documents fiscaux, les éventuels comptes étrangers, l’IFU ou l’aide déclarative proposée.
 
 <div class="callout attention"><strong>Attention</strong><p>Un outil très fluide peut encourager les achats impulsifs. Pour une stratégie long terme, la discipline compte davantage que le design de l’application.</p></div>
 
@@ -56,18 +56,18 @@ N26 et Revolut peuvent être utiles, mais leur simplicité ne doit pas devenir l
 | Crypto | Poche très volatile, sans garantie de capital. | Sécurité, fiscalité, conservation, frais, risque de perte forte. | Petite poche séparée, limitée et assumée. |
 | Livret de sécurité | Argent disponible pour imprévus et dépenses proches. | Plafonds, taux, disponibilité, éligibilité. | Base de sécurité avant d’investir davantage. |
 
-<div class="callout a-retenir"><strong>À retenir</strong><p>Pour Steve, le cœur long terme doit probablement être le PEA, si les ETF choisis sont éligibles et les frais corrects.</p></div>
+<div class="callout a-retenir"><strong>À retenir</strong><p>Pour un investisseur débutant, le cœur long terme doit probablement être le PEA, si les ETF choisis sont éligibles et les frais corrects.</p></div>
 
 ## Étape 4 — Choisir l’allocation de départ
 
 <span class="badge badge-priority">Priorité</span>
 
-Cette répartition reste volontairement simple : une majorité en ETF Monde, une poche Bitcoin limitée et une poche Ethereum encore plus petite. Les montants doivent être adaptés au budget réel de Steve.
+Cette répartition reste volontairement simple : une majorité en ETF Monde, une poche Bitcoin limitée et une poche Ethereum encore plus petite. Les montants doivent être adaptés au budget réel de l’investisseur.
 
-Les montants officiels sont affichés depuis la table centralisée du site afin que le plan reste cohérent avec l’accueil et le portefeuille Steve.
+Les montants officiels sont affichés depuis la table centralisée du site afin que le plan reste cohérent avec l’accueil et le portefeuille type.
 
 
-<div class="callout conseil"><strong>Conseil</strong><p>Si Steve hésite, il peut commencer plus bas pendant quelques mois. Un petit montant régulier et tenu vaut mieux qu’un montant ambitieux abandonné rapidement.</p></div>
+<div class="callout conseil"><strong>Conseil</strong><p>Si l’investisseur hésite, il peut commencer plus bas pendant quelques mois. Un petit montant régulier et tenu vaut mieux qu’un montant ambitieux abandonné rapidement.</p></div>
 
 ## Étape 5 — Automatiser
 
@@ -98,7 +98,7 @@ Une vérification trimestrielle suffit pour piloter une stratégie simple. Le bu
   <li>Documents fiscaux disponibles.</li>
 </ul>
 
-<div class="callout a-retenir"><strong>À retenir</strong><p>Le suivi doit vérifier la méthode, pas provoquer du trading. Si tout est conforme, Steve n’a probablement rien à changer.</p></div>
+<div class="callout a-retenir"><strong>À retenir</strong><p>Le suivi doit vérifier la méthode, pas provoquer du trading. Si tout est conforme, un investisseur débutant n’a probablement rien à changer.</p></div>
 
 ## Étape 7 — Rééquilibrage annuel
 
@@ -123,7 +123,7 @@ Un krach fait partie des scénarios possibles quand on investit en actions ou en
 
 ## Décision recommandée aujourd’hui
 
-<div class="callout a-retenir"><strong>À retenir</strong><p>Pour démarrer proprement, Steve peut :</p><ol><li>garder N26/Revolut temporairement ;</li><li>comparer sérieusement le PEA N26, Trade Republic, BoursoBank, Fortuneo et Bourse Direct ;</li><li>choisir une plateforme principale pour l’ETF Monde ;</li><li>garder Bitcoin/Ethereum en petite poche séparée ;</li><li>éviter les altcoins et le trading.</li></ol></div>
+<div class="callout a-retenir"><strong>À retenir</strong><p>Pour démarrer proprement, l’investisseur peut :</p><ol><li>garder N26/Revolut temporairement ;</li><li>comparer sérieusement le PEA N26, Trade Republic, BoursoBank, Fortuneo et Bourse Direct ;</li><li>choisir une plateforme principale pour l’ETF Monde ;</li><li>garder Bitcoin/Ethereum en petite poche séparée ;</li><li>éviter les altcoins et le trading.</li></ol></div>
 
 
 ## Étape 9 — Savoir vendre ou sécuriser

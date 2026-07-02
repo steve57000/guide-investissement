@@ -77,7 +77,7 @@ function verifyNavigation() {
 function verifySitePages() {
   for (const href of duplicates(sitePages.map((page) => page.href))) fail(`Pages: href dupliqué dans sitePages: "${href}".`);
 
-  const ignoredAstroPages = new Set(['index', '[slug]']);
+  const ignoredAstroPages = new Set(['index', '[slug]', 'portefeuille-steve']);
   const directAstroPages = fs
     .readdirSync(fromRoot('src/pages'), { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.astro'))
@@ -189,6 +189,20 @@ function verifyInternalLinks() {
   }
 }
 
+function verifyPersonalizedPublicContent() {
+  const forbidden = ['Portefeuille Steve', 'Situation de Steve', 'méthode de Steve'];
+  const files = ['src/pages', 'src/content/pages', 'src/components', 'src/data']
+    .flatMap((dir) => walk(fromRoot(dir)))
+    .filter((file) => /\.(astro|md|ts|tsx|js|jsx)$/.test(file));
+
+  for (const file of files) {
+    const relative = rel(file);
+    const content = fs.readFileSync(file, 'utf8');
+    for (const phrase of forbidden) {
+      if (content.includes(phrase)) fail(`Contenu personnalisé: phrase interdite "${phrase}" dans ${relative}.`);
+    }
+  }
+}
 
 function verifyEtfs() {
   if (!etfs) return;
@@ -227,6 +241,7 @@ verifySources();
 verifyAllocations();
 verifyInternalLinks();
 verifyTableWrappers();
+verifyPersonalizedPublicContent();
 verifyEtfs();
 verifyEtfPageLinks();
 verifyWorkflow();

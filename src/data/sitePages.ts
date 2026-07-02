@@ -1,4 +1,4 @@
-export type SitePageCategory = 'Principal' | 'Bases' | 'Méthode' | 'Suivi' | 'Fiscalité' | 'Personnel';
+export type SitePageCategory = 'Principal' | 'Bases' | 'Méthode' | 'Suivi' | 'Fiscalité' | 'Outils';
 
 export type SitePage = {
   title: string;
@@ -8,13 +8,13 @@ export type SitePage = {
   keywords: string[];
 };
 
-export const siteCategories: SitePageCategory[] = ['Principal', 'Bases', 'Méthode', 'Suivi', 'Fiscalité', 'Personnel'];
+export const siteCategories: SitePageCategory[] = ['Principal', 'Bases', 'Méthode', 'Suivi', 'Fiscalité', 'Outils'];
 
 export const sitePages: SitePage[] = [
   { title: 'Accueil', href: '', category: 'Principal', description: 'Point d’entrée du guide, avec les raccourcis vers la méthode, les simulations et les pages clés.', keywords: ['home', 'guide', 'investissement', 'débuter'] },
   { title: 'Commencer', href: 'commencer-50', category: 'Principal', description: 'Premiers pas pour investir avec un montant simple et durable, sans fragiliser le budget.', keywords: ['débutant', '50 euros', 'premier versement', 'budget'] },
   { title: 'Plan d’action', href: 'plan-action', category: 'Principal', description: 'Feuille de route concrète pour organiser les actions prioritaires et le rythme de suivi.', keywords: ['plan', 'actions', 'priorités', 'méthode'] },
-  { title: 'Assistant', href: 'assistant', category: 'Principal', description: 'Assistant guidé pour orienter Steve selon son profil, son horizon et sa tolérance au risque.', keywords: ['assistant', 'profil', 'allocation', 'questionnaire'] },
+  { title: 'Assistant', href: 'assistant', category: 'Principal', description: 'Assistant guidé pour orienter l’utilisateur selon son profil, son horizon et sa tolérance au risque.', keywords: ['assistant', 'profil', 'allocation', 'questionnaire'] },
   { title: 'Tableau de bord', href: 'tableau-de-bord', category: 'Principal', description: 'Vue personnelle pour suivre l’épargne, la sécurité et les grands indicateurs du portefeuille.', keywords: ['dashboard', 'suivi', 'indicateurs', 'épargne'] },
   { title: 'Simulations', href: 'simulations', category: 'Principal', description: 'Simulateur pédagogique pour tester versements, horizon, rendement et scénarios long terme.', keywords: ['simulation', 'rendement', 'versements', 'projection'] },
   { title: 'Plateformes', href: 'plateformes', category: 'Principal', description: 'Repères pour comparer les plateformes, courtiers et enveloppes disponibles.', keywords: ['plateforme', 'courtier', 'PEA', 'CTO'] },
@@ -35,8 +35,8 @@ export const sitePages: SitePage[] = [
   { title: 'Déclaration', href: 'declaration-documents', category: 'Fiscalité', description: 'Documents et justificatifs à conserver pour préparer la déclaration.', keywords: ['déclaration', 'documents', 'IFU', 'justificatifs'] },
   { title: 'Frais', href: 'frais', category: 'Fiscalité', description: 'Comprendre l’impact des frais de courtage, de gestion et de change.', keywords: ['frais', 'courtage', 'TER', 'change'] },
   { title: 'Sources', href: 'sources', category: 'Fiscalité', description: 'Sources et documents officiels à vérifier avant toute décision importante.', keywords: ['sources', 'officiel', 'références', 'AMF'] },
-  { title: 'Portefeuille Steve', href: 'portefeuille-steve', category: 'Personnel', description: 'Synthèse personnalisée du portefeuille cible et des règles de Steve.', keywords: ['Steve', 'portefeuille', 'personnel', 'allocation'] },
-  { title: 'Export PDF', href: 'export-pdf', category: 'Personnel', description: 'Page de préparation pour imprimer ou exporter le guide au format PDF.', keywords: ['PDF', 'export', 'impression', 'guide'] },
-  { title: 'Plan du site', href: 'plan-du-site', category: 'Personnel', description: 'Carte complète des pages du guide, classées par grandes catégories.', keywords: ['plan', 'site', 'navigation', 'sitemap'] },
-  { title: 'Recherche', href: 'recherche', category: 'Personnel', description: 'Recherche interne côté navigateur par titre, catégorie, description et mots-clés.', keywords: ['recherche', 'navigation', 'moteur', 'interne'] },
+  { title: 'Portefeuille type', href: 'portefeuille-type', category: 'Outils', description: 'Synthèse personnalisée du portefeuille cible et des règles de discipline.', keywords: ['portefeuille type', 'allocation', 'débutant', 'discipline'] },
+  { title: 'Export PDF', href: 'export-pdf', category: 'Outils', description: 'Page de préparation pour imprimer ou exporter le guide au format PDF.', keywords: ['PDF', 'export', 'impression', 'guide'] },
+  { title: 'Plan du site', href: 'plan-du-site', category: 'Outils', description: 'Carte complète des pages du guide, classées par grandes catégories.', keywords: ['plan', 'site', 'navigation', 'sitemap'] },
+  { title: 'Recherche', href: 'recherche', category: 'Outils', description: 'Recherche interne côté navigateur par titre, catégorie, description et mots-clés.', keywords: ['recherche', 'navigation', 'moteur', 'interne'] },
 ];
