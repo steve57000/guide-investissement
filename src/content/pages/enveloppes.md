@@ -96,3 +96,5 @@ Après le choix du cadre, vérifier le [profil de risque & allocation](profil-al
 ## Sources à vérifier
 
 Pour toute donnée variable, vérifier les sources officielles avant décision : Service-Public.fr pour le PEA, l’assurance-vie et les livrets réglementés ; impots.gouv.fr pour les revenus mobiliers, plus-values et actifs numériques ; AMF et Mes Questions d’Argent pour les repères pédagogiques sur les placements, les risques et les documents à lire.
+
+Voir aussi le [Glossaire](glossaire) pour clarifier PEA, CTO, assurance-vie, livrets réglementés et crypto-actifs avant de choisir une enveloppe.

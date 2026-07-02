@@ -26,3 +26,5 @@ La liste ci-dessous est générée depuis <code>src/data/sources.ts</code> et cr
 - Pour un ETF précis, utiliser le DIC/KID et la page officielle de l’émetteur, pas un comparateur seul.
 - Pour une plateforme, utiliser la brochure tarifaire officielle et les conditions contractuelles.
 - Quand deux sources divergent, garder la source officielle la plus directement compétente et ajouter une mention de prudence.
+
+Le [Glossaire](glossaire) relie les principales définitions aux sources officielles ou pédagogiques correspondantes.

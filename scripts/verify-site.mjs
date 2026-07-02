@@ -52,6 +52,8 @@ function assertNonEmpty(value, message) {
 const { mainNav, understandSections, footerLinks } = loadTs('src/data/navigation.ts', ['mainNav', 'understandSections', 'footerLinks']);
 const { sitePages } = loadTs('src/data/sitePages.ts', ['sitePages']);
 const { sources } = loadTs('src/data/sources.ts', ['sources']);
+const glossaryDataPath = fromRoot('src/data/glossary.ts');
+const glossaryTerms = fs.existsSync(glossaryDataPath) ? loadTs('src/data/glossary.ts', ['glossaryTerms']).glossaryTerms : null;
 const { claims } = loadTs('src/data/claims.ts', ['claims']);
 const { allocations } = loadTs('src/data/allocations.ts', ['allocations']);
 const etfDataPath = fromRoot('src/data/etfs.ts');
@@ -109,6 +111,9 @@ function verifySitePages() {
   if (!pageHrefs.has('profil-allocation')) {
     fail('Pages: la page profil-allocation doit être référencée dans src/data/sitePages.ts.');
   }
+  if (!pageHrefs.has('glossaire')) {
+    fail('Pages: la page glossaire doit être référencée dans src/data/sitePages.ts.');
+  }
 
   for (const page of sitePages) {
     assertNonEmpty(page.title, `Pages: titre vide pour href "${page.href}".`);
@@ -134,6 +139,35 @@ function verifySources() {
     for (const field of required) assertNonEmpty(source[field], `Sources: champ "${field}" manquant ou vide pour "${source.id || source.title || 'source inconnue'}".`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(source.checkedAt ?? '')) fail(`Sources: checkedAt invalide pour "${source.id}": "${source.checkedAt}".`);
     if (!allowedReliability.has(source.reliabilityLevel)) fail(`Sources: reliabilityLevel invalide pour "${source.id}": "${source.reliabilityLevel}".`);
+  }
+}
+
+
+function verifyGlossary() {
+  if (!fs.existsSync(fromRoot('src/data/glossary.ts'))) fail('Glossaire: src/data/glossary.ts est absent.');
+  if (!Array.isArray(glossaryTerms) || glossaryTerms.length === 0) {
+    fail('Glossaire: glossaryTerms est absent, vide ou invalide.');
+    return;
+  }
+
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  for (const id of duplicates(glossaryTerms.map((term) => term?.id))) fail(`Glossaire: id dupliqué: "${id}".`);
+
+  for (const term of glossaryTerms) {
+    const label = term?.id || term?.term || 'terme inconnu';
+    for (const field of ['id', 'term', 'shortDefinition', 'fullDefinition', 'category']) {
+      assertNonEmpty(term?.[field], `Glossaire: champ "${field}" manquant ou vide pour "${label}".`);
+    }
+    if (!Array.isArray(term?.relatedPages) || term.relatedPages.length === 0) fail(`Glossaire: relatedPages absent ou vide pour "${label}".`);
+    for (const href of term?.relatedPages ?? []) {
+      if (!pageHrefs.has(href)) fail(`Glossaire: relatedPages pointe vers une page inconnue "${href}" pour "${label}".`);
+    }
+    if (term?.sourceIds !== undefined) {
+      if (!Array.isArray(term.sourceIds)) fail(`Glossaire: sourceIds invalide pour "${label}".`);
+      for (const sourceId of term.sourceIds ?? []) {
+        if (!sourceById.has(sourceId)) fail(`Glossaire: sourceId inconnu "${sourceId}" pour "${label}".`);
+      }
+    }
   }
 }
 
@@ -328,6 +362,7 @@ function verifyWorkflow() {
 verifyNavigation();
 verifySitePages();
 verifySources();
+verifyGlossary();
 verifyClaims();
 verifyAllocations();
 verifyInternalLinks();
