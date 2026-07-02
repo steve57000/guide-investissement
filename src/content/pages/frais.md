@@ -135,3 +135,5 @@ Hypothèse purement pédagogique : versements mensuels réguliers, rendement bru
   <li>Pour la crypto, ai-je vérifié achat, spread, retrait, réseau et fiscalité ?</li>
   <li>Les documents fiscaux seront-ils disponibles et compréhensibles ?</li>
 </ul>
+
+Voir aussi le [Glossaire](glossaire) pour distinguer frais de courtage, frais de gestion, spread et TER / frais courants.

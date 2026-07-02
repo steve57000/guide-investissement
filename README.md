@@ -110,9 +110,10 @@ Le guide ajoute une couche de traçabilité pour distinguer les faits officiels,
 
 - `src/data/sources.ts` centralise les sources utilisées : organisme, URL, niveau de fiabilité, date `checkedAt`, fréquence `refreshFrequency` et usage prévu.
 - `src/data/claims.ts` référence les affirmations importantes par page, avec leur niveau de fiabilité, les sources associées et la fréquence de revue.
+- `src/data/glossary.ts` centralise les définitions pédagogiques du glossaire, leurs pages liées, sources associées et avertissements de compréhension.
 - `src/components/EvidenceList.astro` affiche les preuves liées à une page sensible : claim, badge de fiabilité, sources, date de contrôle, fréquence de revue et notes.
 - `src/components/DataWarning.astro` signale les pages où les données sont variables ou doivent être relues avant action.
-- `npm run verify:site` contrôle la cohérence des pages, sources, claims, liens, formulations sensibles et données structurées.
+- `npm run verify:site` contrôle la cohérence des pages, sources, claims, glossaire, liens, formulations sensibles et données structurées.
 - `npm run test` lance les contrôles automatisés du projet.
 - `npm run build` vérifie que le site Astro compile correctement.
 - Les tableaux horizontaux sont utilisables à la barre de scroll, au clavier, en tactile natif et par clic-glisser à la souris.

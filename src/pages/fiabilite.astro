@@ -47,7 +47,7 @@ const pageByHref = new Map(sitePages.map((page) => [page.href, page]));
     </ul>
 
     <h2>Avant d’agir</h2>
-    <p>Relisez la page <a href={withBase('sources')}>Sources</a>, la <a href={withBase('methodologie')}>Méthodologie</a>, les documents officiels et les documents de votre plateforme. En cas de doute fiscal ou patrimonial, demandez un avis professionnel adapté à votre situation.</p>
+    <p>Relisez la page <a href={withBase('sources')}>Sources</a>, le <a href={withBase('glossaire')}>Glossaire</a>, la <a href={withBase('methodologie')}>Méthodologie</a>, les documents officiels et les documents de votre plateforme. En cas de doute fiscal ou patrimonial, demandez un avis professionnel adapté à votre situation.</p>
 
     <h2>Pages sensibles à relire régulièrement</h2>
     <ul>{sensitivePages.map((page) => <li><a href={withBase(page)}>{pageByHref.get(page)?.title ?? page}</a></li>)}</ul>

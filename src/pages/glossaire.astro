@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { glossaryTerms } from '../data/glossary';
+import { sitePages } from '../data/sitePages';
+import { sources } from '../data/sources';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
+const pageByHref = new Map(sitePages.map((page) => [page.href, page]));
+const sourceById = new Map(sources.map((source) => [source.id, source]));
+const categories = [...new Set(glossaryTerms.map((term) => term.category))].sort((a, b) => a.localeCompare(b, 'fr'));
+const terms = [...glossaryTerms].sort((a, b) => a.term.localeCompare(b.term, 'fr'));
+---
+<BaseLayout title="Glossaire de l’investissement | Guide Investissement 2026–2055" description="Définitions pédagogiques des principaux termes financiers du guide, avec catégories, liens internes, sources et avertissements.">
+  <article class="content-page prose glossary-page">
+    <p class="eyebrow">Bases</p>
+    <h1>Glossaire de l’investissement</h1>
+    <p class="lead">Un repère alphabétique pour comprendre les mots utilisés dans le guide sans transformer une définition en conseil personnalisé. Les règles fiscales ou réglementaires variables doivent toujours être vérifiées sur source officielle.</p>
+
+    <section class="card glossary-controls" aria-label="Recherche dans le glossaire">
+      <label for="glossary-search"><strong>Rechercher un terme</strong></label>
+      <input id="glossary-search" type="search" placeholder="ETF, PEA, volatilité…" data-glossary-search />
+      <div class="glossary-filters" aria-label="Filtrer par catégorie">
+        <button class="btn secondary" type="button" data-glossary-category="all" aria-pressed="true">Toutes</button>
+        {categories.map((category) => <button class="btn secondary" type="button" data-glossary-category={category} aria-pressed="false">{category}</button>)}
+      </div>
+    </section>
+
+    <section class="glossary-list" aria-label="Liste alphabétique des termes" data-glossary-list>
+      {terms.map((item) => (
+        <article class="card glossary-card" id={item.id} data-glossary-card data-category={item.category} data-search={`${item.term} ${item.shortDefinition} ${item.fullDefinition} ${item.category}`.toLowerCase()}>
+          <div class="glossary-card-head">
+            <span class="badge">{item.category}</span>
+            <h2>{item.term}</h2>
+          </div>
+          <p class="glossary-short"><strong>{item.shortDefinition}</strong></p>
+          <p>{item.fullDefinition}</p>
+          {item.warning && <div class="callout attention"><strong>Attention</strong><p>{item.warning}</p></div>}
+          <div class="glossary-meta">
+            <div>
+              <h3>Pages liées</h3>
+              <ul>
+                {item.relatedPages.map((href) => <li><a href={withBase(href)}>{pageByHref.get(href)?.title ?? href}</a></li>)}
+              </ul>
+            </div>
+            {item.sourceIds && item.sourceIds.length > 0 && (
+              <div>
+                <h3>Sources associées</h3>
+                <ul>
+                  {item.sourceIds.map((id) => {
+                    const source = sourceById.get(id);
+                    return <li>{source ? <a href={source.url} target="_blank" rel="noreferrer">{source.organization} — {source.title}</a> : id}</li>;
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </section>
+    <p class="muted" data-glossary-empty hidden>Aucun terme ne correspond à ce filtre.</p>
+  </article>
+  <script is:inline>
+    const searchInput = document.querySelector('[data-glossary-search]');
+    const categoryButtons = Array.from(document.querySelectorAll('[data-glossary-category]'));
+    const cards = Array.from(document.querySelectorAll('[data-glossary-card]'));
+    const emptyState = document.querySelector('[data-glossary-empty]');
+    let activeCategory = 'all';
+
+    const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const updateGlossary = () => {
+      const query = normalize(searchInput?.value ?? '').trim();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchesSearch = !query || normalize(card.dataset.search ?? '').includes(query);
+        const isVisible = matchesCategory && matchesSearch;
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+      if (emptyState) emptyState.hidden = visibleCount !== 0;
+    };
+
+    searchInput?.addEventListener('input', updateGlossary);
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.glossaryCategory ?? 'all';
+        categoryButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        updateGlossary();
+      });
+    });
+  </script>
+</BaseLayout>

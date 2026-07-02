@@ -84,3 +84,4 @@ Conserver notamment : relevés PEA, relevés CTO, IFU, confirmations d’ordres,
 Les règles fiscales sont variables. Avant de déclarer ou de réaliser une opération importante, vérifier les pages officielles de l’année concernée : impots.gouv.fr, Service-Public.fr, AMF et Banque de France / Mes Questions d’Argent pour la pédagogie financière.
 
 En cas de doute ou de situation complexe, demander un avis professionnel plutôt que d’appliquer une règle générale à une situation personnelle.
+- [Glossaire](glossaire) pour clarifier PFU, IFU, dividende, plus-value et enveloppes avant de vérifier les règles officielles.

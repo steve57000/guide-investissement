@@ -164,3 +164,4 @@ Le DIC/KID doit permettre de comprendre le produit, ses risques, ses coûts, ses
 - [Choisir plateforme](./choisir-plateforme) pour choisir selon votre usage réel.
 - [Simulations](./simulations) pour tester différents montants et horizons.
 - [Sources](./sources) pour retrouver les références officielles et la méthode de vérification.
+- [Glossaire](glossaire) pour clarifier ETF, TER, spread, DIC/KID et risque de change.
