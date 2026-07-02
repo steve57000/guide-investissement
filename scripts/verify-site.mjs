@@ -105,6 +105,9 @@ function verifySitePages() {
   if (!pageHrefs.has('enveloppes')) {
     fail('Pages: la page enveloppes doit être référencée dans src/data/sitePages.ts.');
   }
+  if (!pageHrefs.has('profil-allocation')) {
+    fail('Pages: la page profil-allocation doit être référencée dans src/data/sitePages.ts.');
+  }
 
   for (const page of sitePages) {
     assertNonEmpty(page.title, `Pages: titre vide pour href "${page.href}".`);
@@ -220,6 +223,25 @@ function verifyPersonalizedPublicContent() {
   }
 }
 
+
+function verifyCryptoOptionalLanguage() {
+  const forbiddenPatterns = [
+    /crypto\s+est\s+obligatoire/i,
+    /bitcoin\s*\/\s*ethereum\s+doivent\s+être\s+inclus/i,
+    /bitcoin\s+et\s+ethereum\s+doivent\s+être\s+inclus/i,
+  ];
+  const files = ['src/pages', 'src/content/pages', 'src/components', 'src/data']
+    .flatMap((dir) => walk(fromRoot(dir)))
+    .filter((file) => /\.(astro|md|ts|tsx|js|jsx)$/.test(file));
+
+  for (const file of files) {
+    const content = fs.readFileSync(file, 'utf8');
+    for (const pattern of forbiddenPatterns) {
+      if (pattern.test(content)) fail(`Crypto optionnelle: formulation interdite ${pattern} dans ${rel(file)}.`);
+    }
+  }
+}
+
 function verifyEtfs() {
   if (!etfs) return;
   if (!Array.isArray(etfs) || etfs.length === 0) fail('ETF: src/data/etfs.ts existe mais ne contient aucun ETF.');
@@ -258,6 +280,7 @@ verifyAllocations();
 verifyInternalLinks();
 verifyTableWrappers();
 verifyPersonalizedPublicContent();
+verifyCryptoOptionalLanguage();
 verifyEtfs();
 verifyEtfPageLinks();
 verifyWorkflow();

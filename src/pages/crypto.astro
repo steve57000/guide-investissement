@@ -12,6 +12,7 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     <h1>Cryptomonnaies</h1>
     <p class="muted">Comprendre Bitcoin, Ethereum, stablecoins et altcoins sans transformer la crypto en recommandation d’achat.</p>
     <DataWarning context="Données variables — crypto-actifs" />
+    <div class="actions"><a class="btn secondary" href={withBase('profil-allocation')}>Profil & allocation</a></div>
 
     <div class="callout a-retenir"><strong>À retenir : la crypto est optionnelle</strong><p>Un plan d’investissement peut être construit sans Bitcoin, sans Ethereum et sans aucune poche crypto. Pour beaucoup d’investisseurs, le socle prioritaire reste l’épargne de sécurité, puis une stratégie ETF / PEA comprise et tenue dans le temps.</p></div>
     <div class="callout attention"><strong>Important — contenu éducatif</strong><p>Cette page ne constitue pas un conseil financier personnalisé, ni une recommandation d’achat ou de vente. Les crypto-actifs peuvent subir des baisses de 50 %, 70 %, 90 % ou plus, et certaines altcoins peuvent perdre toute leur valeur.</p></div>
