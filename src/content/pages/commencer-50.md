@@ -15,7 +15,7 @@ Les montants officiels sont affichés depuis la table centralisée du site afin 
 
 <div class="callout a-retenir"><strong>Plateforme concrète pour démarrer</strong><p>Le choix ci-dessous est une recommandation pédagogique, pas un conseil personnalisé. Il faut vérifier les frais, ETF disponibles, documents fiscaux et conditions d’éligibilité dans les pages officielles de chaque plateforme.</p>
 <ul>
-<li><span class="badge badge-beginner">Option simple</span> <strong>continuer temporairement N26/Revolut</strong> : acceptable pour installer l’habitude avec de petits montants, surtout si Steve utilise déjà ces applications. Vérifier toutefois la fiscalité, les comptes étrangers Revolut et l’aide fiscale disponible.</li>
+<li><span class="badge badge-beginner">Option simple</span> <strong>continuer temporairement N26/Revolut</strong> : acceptable pour installer l’habitude avec de petits montants, surtout si l’investisseur utilise déjà ces applications. Vérifier toutefois la fiscalité, les comptes étrangers Revolut et l’aide fiscale disponible.</li>
 <li><span class="badge badge-pea">Option optimisée PEA</span> <strong>ouvrir ou centraliser sur un PEA</strong> : prioritaire pour le cœur ETF long terme. Comparer N26, Trade Republic, BoursoBank, Fortuneo, Bourse Direct et autres acteurs selon frais officiels, IFU/aide fiscale, simplicité et ETF éligibles.</li>
 <li><span class="badge badge-crypto">Option séparation propre</span> <strong>PEA pour ETF + plateforme crypto séparée</strong> : garder les ETF long terme dans l’enveloppe PEA et limiter la crypto à une petite poche indépendante, documentée et déclarée.</li>
 </ul></div>

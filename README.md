@@ -44,7 +44,7 @@ Les imports JSON sont normalisés avant sauvegarde pour éviter les formats inat
 
 ## Données d’allocation centralisées
 
-Les allocations mensuelles pédagogiques sont centralisées dans `src/data/allocations.ts`. Les pages et composants doivent réutiliser ces données dès que possible afin d’éviter les incohérences entre l’accueil, le plan d’action, l’assistant, les simulations, la FAQ et le portefeuille Steve.
+Les allocations mensuelles pédagogiques sont centralisées dans `src/data/allocations.ts`. Les pages et composants doivent réutiliser ces données dès que possible afin d’éviter les incohérences entre l’accueil, le plan d’action, l’assistant, les simulations, la FAQ et le portefeuille type.
 
 ## Déploiement GitHub Pages
 

@@ -24,7 +24,7 @@ Chaque mois, l’objectif est surtout de vérifier l’exécution : le versement
 
 ## Suivi trimestriel
 
-Une revue trimestrielle suffit pour un profil long terme. Elle permet de contrôler les écarts sans transformer l’investissement en trading. Steve peut noter la valeur approximative du portefeuille, les frais visibles, les documents exportés et toute question à vérifier avant le trimestre suivant.
+Une revue trimestrielle suffit pour un profil long terme. Elle permet de contrôler les écarts sans transformer l’investissement en trading. l’investisseur peut noter la valeur approximative du portefeuille, les frais visibles, les documents exportés et toute question à vérifier avant le trimestre suivant.
 
 ## Checklist trimestrielle
 

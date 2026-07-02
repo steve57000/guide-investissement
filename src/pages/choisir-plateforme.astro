@@ -5,14 +5,14 @@ import PlatformDecisionTable from '../components/PlatformDecisionTable.astro';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 ---
-<BaseLayout title="Choisir sa plateforme | Guide Investissement 2026–2055" description="Comparateur pédagogique pour choisir la plateforme principale de Steve entre banques, courtiers, apps d’investissement et plateformes avancées.">
+<BaseLayout title="Choisir sa plateforme | Guide Investissement 2026–2055" description="Comparateur pédagogique pour choisir la plateforme principale d’un débutant entre banques, courtiers, apps d’investissement et plateformes avancées.">
   <article class="content-page prose">
     <p class="eyebrow">Guide Investissement 2026–2055</p>
     <h1>Choisir sa plateforme</h1>
-    <p class="lead">Le choix de la plateforme compte parce qu’il détermine l’enveloppe fiscale disponible, les ETF accessibles, la simplicité de suivi et la qualité des documents à conserver. Une belle application ne suffit pas : Steve doit choisir un outil compatible avec son objectif long terme.</p>
+    <p class="lead">Le choix de la plateforme compte parce qu’il détermine l’enveloppe fiscale disponible, les ETF accessibles, la simplicité de suivi et la qualité des documents à conserver. Une belle application ne suffit pas : l’investisseur doit choisir un outil compatible avec son objectif long terme.</p>
     <DataWarning context="Données variables — plateformes" />
 
-    <div class="callout conseil"><strong>Voir le comparatif complet</strong><p>Cette page aide Steve à décider rapidement. Pour le tableau détaillé, les sources et les limites par plateforme, consulter aussi <a href={withBase('plateformes')}>Plateformes</a>.</p></div>
+    <div class="callout conseil"><strong>Voir le comparatif complet</strong><p>Cette page aide l’utilisateur à décider rapidement. Pour le tableau détaillé, les sources et les limites par plateforme, consulter aussi <a href={withBase('plateformes')}>Plateformes</a>.</p></div>
 
     <div class="callout a-retenir"><strong>Principe central</strong><p>La meilleure plateforme dépend de l’enveloppe, pas seulement de l’application. Pour le cœur long terme, on compare d’abord PEA, CTO, ETF disponibles et fiscalité ; l’ergonomie vient ensuite.</p></div>
 
@@ -22,20 +22,20 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     <h2>Parcours guidé selon le besoin</h2>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Si Steve veut…</th><th>Priorité</th><th>Décision raisonnable</th><th>Vérification obligatoire</th></tr></thead>
+        <thead><tr><th>Si l’utilisateur veut…</th><th>Priorité</th><th>Décision raisonnable</th><th>Vérification obligatoire</th></tr></thead>
         <tbody>
           <tr><td><strong>Un PEA pour le cœur long terme</strong></td><td>Enveloppe fiscale, ETF éligibles, documents</td><td>Comparer d’abord Trade Republic, BoursoBank, Fortuneo, Bourse Direct, N26 et XTB sur leur PEA.</td><td>Brochure tarifaire officielle, ETF disponibles, aide fiscale/IFU et conditions d’éligibilité.</td></tr>
           <tr><td><strong>Garder N26</strong></td><td>Simplicité bancaire + investissement</td><td>Le garder comme candidat, mais ne pas conclure avant comparaison du PEA et des documents fiscaux.</td><td>Univers PEA, conditions Upvest, frais exacts et exports annuels.</td></tr>
           <tr><td><strong>Utiliser Revolut</strong></td><td>Découverte, petits montants, application mobile</td><td>Usage satellite possible ; éviter d’en faire le cœur long terme si le PEA n’est pas disponible officiellement.</td><td>Comptes/produits étrangers à déclarer, frais de change, spread, aide fiscale.</td></tr>
           <tr><td><strong>Automatiser des versements</strong></td><td>Discipline mensuelle</td><td>Choisir seulement si l’automatisation porte sur des supports simples et compatibles avec l’objectif.</td><td>Coût des ordres programmés, ETF fractionnés ou non, conditions de sortie.</td></tr>
-          <tr><td><strong>Avoir un outil avancé</strong></td><td>Large choix et contrôle</td><td>Interactive Brokers ou XTB peuvent être étudiés, mais Steve doit accepter plus de complexité.</td><td>Fiscalité, rapports, produits à levier à éviter, aide déclarative.</td></tr>
+          <tr><td><strong>Avoir un outil avancé</strong></td><td>Large choix et contrôle</td><td>Interactive Brokers ou XTB peuvent être étudiés, mais l’investisseur doit accepter plus de complexité.</td><td>Fiscalité, rapports, produits à levier à éviter, aide déclarative.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Recommandation débutant pour Steve</h2>
-    <div class="callout conseil"><strong>Conseil</strong><p>Pour commencer proprement, Steve devrait choisir une plateforme principale orientée <strong>PEA ETF</strong>, puis garder éventuellement une application simple comme N26 ou Revolut pour apprendre avec de petits montants. La plateforme principale doit gagner sur la fiscalité, les documents et la disponibilité des ETF, pas seulement sur le design mobile.</p></div>
-    <p>Pour le cœur long terme, Steve devrait privilégier un <strong>PEA clair, durable, avec ETF disponibles et documents fiscaux propres</strong>. Trade Republic, BoursoBank, Fortuneo et Bourse Direct doivent donc être comparés sérieusement pour le PEA. N26, XTB et Interactive Brokers peuvent aussi être étudiés, mais leurs conditions exactes, leurs documents fiscaux et l’univers disponible restent à vérifier avant toute décision.</p>
+    <h2>Recommandation débutant</h2>
+    <div class="callout conseil"><strong>Conseil</strong><p>Pour commencer proprement, un investisseur débutant devrait choisir une plateforme principale orientée <strong>PEA ETF</strong>, puis garder éventuellement une application simple comme N26 ou Revolut pour apprendre avec de petits montants. La plateforme principale doit gagner sur la fiscalité, les documents et la disponibilité des ETF, pas seulement sur le design mobile.</p></div>
+    <p>Pour le cœur long terme, un investisseur débutant devrait privilégier un <strong>PEA clair, durable, avec ETF disponibles et documents fiscaux propres</strong>. Trade Republic, BoursoBank, Fortuneo et Bourse Direct doivent donc être comparés sérieusement pour le PEA. N26, XTB et Interactive Brokers peuvent aussi être étudiés, mais leurs conditions exactes, leurs documents fiscaux et l’univers disponible restent à vérifier avant toute décision.</p>
 
     <h2>PEA, CTO et crypto : ne pas mélanger les rôles</h2>
     <div class="table-wrap platform-role-table">
@@ -45,7 +45,7 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
         </thead>
         <tbody>
           <tr><td><strong>PEA</strong></td><td>Cœur ETF/actions européennes éligibles.</td><td>Prioritaire pour une stratégie française long terme quand l’ETF visé est éligible.</td><td>Univers limité aux titres éligibles ; les frais et ETF disponibles sont à vérifier plateforme par plateforme.</td></tr>
-          <tr><td><strong>CTO</strong></td><td>Complément plus flexible : ETF non éligibles PEA, actions internationales, diversification hors PEA.</td><td>Très souple pour compléter une stratégie.</td><td>Fiscalité moins favorable que le PEA pour Steve si le PEA peut accueillir l’investissement principal ; déclaration à préparer.</td></tr>
+          <tr><td><strong>CTO</strong></td><td>Complément plus flexible : ETF non éligibles PEA, actions internationales, diversification hors PEA.</td><td>Très souple pour compléter une stratégie.</td><td>Fiscalité moins favorable que le PEA si le PEA peut accueillir l’investissement principal ; déclaration à préparer.</td></tr>
           <tr><td><strong>Crypto</strong></td><td>Poche satellite éventuelle, séparée du cœur patrimonial.</td><td>Permet d’apprendre, avec montant limité et suivi strict.</td><td>Volatilité, fiscalité spécifique, conservation et risques opérationnels : ne pas en faire la base du plan 2026–2055.</td></tr>
         </tbody>
       </table>
@@ -53,14 +53,14 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 
     <h2>Pourquoi N26 et Revolut sont pratiques, mais limités</h2>
     <div class="callout attention"><strong>Attention</strong><p>N26 et Revolut peuvent être excellents pour découvrir l’investissement parce que tout se fait dans une application connue. Mais une stratégie française long terme demande surtout une enveloppe adaptée, des justificatifs fiscaux clairs, des exports propres et une disponibilité vérifiée des ETF. Si un point n’est pas sourcé dans les documents officiels, il reste <strong>à vérifier</strong>.</p></div>
-    <p>N26 ou Revolut peuvent rassurer au départ par leur simplicité. Mais la simplicité ne doit pas masquer les points à vérifier : éligibilité, ETF réellement disponibles, comptes étrangers éventuels, exports, IFU ou aide fiscale. Pour Steve, ces applications peuvent servir à apprendre, pas forcément à porter tout le patrimoine.</p>
+    <p>N26 ou Revolut peuvent rassurer au départ par leur simplicité. Mais la simplicité ne doit pas masquer les points à vérifier : éligibilité, ETF réellement disponibles, comptes étrangers éventuels, exports, IFU ou aide fiscale. Pour un investisseur débutant, ces applications peuvent servir à apprendre, pas forcément à porter tout le patrimoine.</p>
 
     <h2>Pourquoi le PEA passe avant le CTO pour les ETF éligibles</h2>
-    <div class="callout a-retenir"><strong>À retenir</strong><p>Si Steve peut acheter l’ETF long terme voulu dans un PEA, le PEA devient l’enveloppe à étudier en premier. Le CTO reste utile pour ce qui n’est pas éligible ou pour une diversification complémentaire, mais il ne doit pas remplacer le PEA par simple confort d’application.</p></div>
+    <div class="callout a-retenir"><strong>À retenir</strong><p>Si l’investisseur peut acheter l’ETF long terme voulu dans un PEA, le PEA devient l’enveloppe à étudier en premier. Le CTO reste utile pour ce qui n’est pas éligible ou pour une diversification complémentaire, mais il ne doit pas remplacer le PEA par simple confort d’application.</p></div>
     <p>Il faut comparer Trade Republic, BoursoBank, Fortuneo, Bourse Direct, XTB et Interactive Brokers sur les ETF éligibles, la facilité d’achat récurrent, les justificatifs fiscaux et la stabilité de l’offre. BoursoBank, Fortuneo et Bourse Direct ont l’avantage d’un cadre français plus classique ; Trade Republic et XTB apportent une approche moderne ; Interactive Brokers est puissant mais plus technique.</p>
 
     <h2>Si je veux garder N26/Revolut</h2>
-    <p>N26 peut être réévalué car il propose désormais des services PEA/investissement selon éligibilité. Revolut peut rester une solution de découverte ou une poche satellite, notamment pour apprendre avec de petits montants. Dans les deux cas, Steve doit éviter de mélanger apprentissage, crypto et cœur ETF long terme sans suivi fiscal clair.</p>
+    <p>N26 peut être réévalué car il propose désormais des services PEA/investissement selon éligibilité. Revolut peut rester une solution de découverte ou une poche satellite, notamment pour apprendre avec de petits montants. Dans les deux cas, l’investisseur doit éviter de mélanger apprentissage, crypto et cœur ETF long terme sans suivi fiscal clair.</p>
 
     <h2>Si je veux éviter les erreurs</h2>
     <ul class="checklist">

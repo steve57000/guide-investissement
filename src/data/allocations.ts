@@ -35,4 +35,4 @@ export const allocations: Allocation[] = rawAllocations.map((allocation) => ({
 }));
 
 export const featuredAllocations = allocations.filter(({ total }) => [50, 100, 200].includes(total));
-export const steveAllocations = allocations.filter(({ total }) => [50, 100, 200, 300].includes(total));
+export const typePortfolioAllocations = allocations.filter(({ total }) => [50, 100, 200, 300].includes(total));
