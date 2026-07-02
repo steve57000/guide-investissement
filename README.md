@@ -59,6 +59,18 @@ URL finale attendue : https://steve57000.github.io/guide-investissement/
 
 > Le contenu est éducatif et ne constitue pas un conseil financier personnalisé. Les pages prévoient des zones de sources officielles avant ajout de données chiffrées.
 
+## SEO et découvrabilité
+
+Le site vise une indexation propre comme guide éducatif gratuit et fiable, sans promesse de rendement ni statut professionnel inventé.
+
+- Les métadonnées globales, Open Graph, Twitter/X Card et JSON-LD `WebSite`, `WebPage`, `BreadcrumbList` et `Organization` sobre sont centralisées dans `src/layouts/BaseLayout.astro`.
+- Les pages spécialisées peuvent ajouter leur JSON-LD : la FAQ expose `FAQPage` et le glossaire expose `DefinedTermSet` avec les termes visibles.
+- `public/robots.txt` autorise l’indexation et pointe vers le sitemap public GitHub Pages.
+- `scripts/generate-sitemap.mjs` génère `public/sitemap.xml` à partir de `src/data/sitePages.ts`, afin que les pages référencées restent synchronisées.
+- Les titres et descriptions SEO sont différenciés dans les pages et dans `src/data/sitePages.ts` pour rester clairs, utiles et prudents.
+- Le maillage interne est renforcé avec `src/components/RelatedPages.astro`, qui ajoute une section discrète “À lire ensuite” sur les pages importantes.
+- `npm run verify:site` contrôle aussi les titres/descriptions, les doublons de descriptions, la présence du glossaire, `robots.txt`, le sitemap ou son script, et les liens du composant de maillage interne.
+
 ## Contrôles qualité
 
 Le projet contient des scripts de vérification pour limiter les incohérences lorsque le guide s’enrichit :

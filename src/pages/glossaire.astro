@@ -1,4 +1,5 @@
 ---
+import RelatedPages from '../components/RelatedPages.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { glossaryTerms } from '../data/glossary';
 import { sitePages } from '../data/sitePages';
@@ -9,8 +10,24 @@ const pageByHref = new Map(sitePages.map((page) => [page.href, page]));
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 const categories = [...new Set(glossaryTerms.map((term) => term.category))].sort((a, b) => a.localeCompare(b, 'fr'));
 const terms = [...glossaryTerms].sort((a, b) => a.term.localeCompare(b.term, 'fr'));
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://steve57000.github.io';
+const withSite = (path = '') => new URL(withBase(path), `${siteUrl}/`).toString();
+const glossaryJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Glossaire de l’investissement',
+  description: 'Définitions pédagogiques des principaux termes financiers du guide.',
+  url: withSite('glossaire'),
+  hasDefinedTerm: terms.map((item) => ({
+    '@type': 'DefinedTerm',
+    name: item.term,
+    description: item.shortDefinition,
+    url: `${withSite('glossaire')}#${item.id}`,
+  })),
+};
 ---
-<BaseLayout title="Glossaire de l’investissement | Guide Investissement 2026–2055" description="Définitions pédagogiques des principaux termes financiers du guide, avec catégories, liens internes, sources et avertissements.">
+<BaseLayout title="Glossaire investissement débutant | Guide Investissement 2026–2055" description="Définitions simples des termes financiers du guide, avec liens internes, sources et avertissements de prudence." jsonLd={glossaryJsonLd}>
   <article class="content-page prose glossary-page">
     <p class="eyebrow">Bases</p>
     <h1>Glossaire de l’investissement</h1>

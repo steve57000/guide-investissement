@@ -8,6 +8,7 @@ import DataWarning from '../components/DataWarning.astro';
 import EtfComparisonTable from '../components/EtfComparisonTable.astro';
 import FiscalChecklist from '../components/FiscalChecklist.astro';
 import EvidenceList from '../components/EvidenceList.astro';
+import RelatedPages from '../components/RelatedPages.astro';
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
   return pages
@@ -21,6 +22,7 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 const printablePages = ['plan-action', 'fiscalite', 'sources'];
 const dataWarningPages = ['fiscalite', 'plateformes', 'etf', 'frais', 'plan-action'];
 const evidencePages = ['epargne-securite', 'enveloppes', 'profil-allocation', 'etf', 'plateformes', 'fiscalite', 'frais'];
+const relatedPages = ['epargne-securite', 'enveloppes', 'etf', 'plateformes', 'fiscalite', 'frais', 'commencer-50', 'profil-allocation'];
 ---
 <BaseLayout title={`${page.data.title} | Guide Investissement 2026–2055`} description={page.data.description}>
   <article class="content-page prose">
@@ -36,5 +38,6 @@ const evidencePages = ['epargne-securite', 'enveloppes', 'profil-allocation', 'e
     {page.id === 'commencer-50' && <><h2>Allocations officielles centralisées</h2><AllocationTable /></>}
     {page.id === 'plan-action' && <><h2>Allocation de départ officielle</h2><AllocationTable /></>}
     {evidencePages.includes(page.id) && <EvidenceList page={page.id} />}
+    {relatedPages.includes(page.id) && <RelatedPages currentPage={page.id} />}
   </article>
 </BaseLayout>

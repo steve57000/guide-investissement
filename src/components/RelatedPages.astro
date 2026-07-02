@@ -1,0 +1,31 @@
+---
+import { sitePages } from '../data/sitePages';
+const { currentPage, links } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
+const relatedMap = {
+  'epargne-securite': ['enveloppes', 'profil-allocation', 'commencer-50'],
+  enveloppes: ['plateformes', 'fiscalite', 'glossaire'],
+  etf: ['frais', 'profil-allocation', 'plateformes'],
+  crypto: ['profil-allocation', 'fiscalite', 'declaration-documents'],
+  plateformes: ['choisir-plateforme', 'frais', 'enveloppes'],
+  fiscalite: ['declaration-documents', 'sources', 'fiabilite'],
+  'choisir-plateforme': ['plateformes', 'frais', 'enveloppes'],
+  frais: ['etf', 'plateformes', 'sources'],
+  simulations: ['profil-allocation', 'commencer-50', 'objectifs'],
+  glossaire: ['commencer-50', 'sources', 'faq'],
+};
+const hrefs = links ?? relatedMap[currentPage] ?? [];
+const pageByHref = new Map(sitePages.map((page) => [page.href, page]));
+const pages = hrefs.map((href) => pageByHref.get(href)).filter(Boolean);
+---
+{pages.length > 0 && (
+  <aside class="card related-pages" aria-labelledby="related-pages-title">
+    <h2 id="related-pages-title">À lire ensuite</h2>
+    <ul>
+      {pages.map((page) => (
+        <li><a href={withBase(page.href)}>{page.title}</a><p class="muted">{page.description}</p></li>
+      ))}
+    </ul>
+  </aside>
+)}
