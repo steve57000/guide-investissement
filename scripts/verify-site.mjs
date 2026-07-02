@@ -130,6 +130,58 @@ function verifySitePages() {
   }
 }
 
+
+function verifySeoMetadata() {
+  const descriptions = new Map();
+  for (const page of sitePages) {
+    const label = page.href || 'index';
+    if ((page.title ?? '').trim().length < 4) fail(`SEO: title trop court pour "${label}".`);
+    if ((page.description ?? '').trim().length < 45) fail(`SEO: description trop courte pour "${label}".`);
+    if ((page.description ?? '').trim().length > 180) warn(`SEO: description longue pour "${label}" (${page.description.length} caractères).`);
+    const normalized = page.description.trim().toLowerCase();
+    if (!descriptions.has(normalized)) descriptions.set(normalized, []);
+    descriptions.get(normalized).push(label);
+  }
+  for (const [description, hrefs] of descriptions) {
+    if (hrefs.length > 1) fail(`SEO: description dupliquée pour ${hrefs.join(', ')}: "${description}".`);
+  }
+  if (!pageHrefs.has('glossaire')) fail('SEO: glossaire absent de sitePages.');
+}
+
+function verifyDiscoverabilityFiles() {
+  const robotsPath = fromRoot('public/robots.txt');
+  if (!fs.existsSync(robotsPath)) fail('SEO: public/robots.txt est absent.');
+  else {
+    const robots = fs.readFileSync(robotsPath, 'utf8');
+    if (!/User-agent:\s*\*/i.test(robots)) fail('SEO: robots.txt doit viser tous les robots.');
+    if (!/Allow:\s*\//i.test(robots)) fail('SEO: robots.txt doit autoriser l’indexation.');
+    if (!robots.includes('https://steve57000.github.io/guide-investissement/sitemap.xml')) fail('SEO: robots.txt doit pointer vers le sitemap GitHub Pages.');
+  }
+
+  const sitemapPath = fromRoot('public/sitemap.xml');
+  const generatorPath = fromRoot('scripts/generate-sitemap.mjs');
+  if (!fs.existsSync(sitemapPath) && !fs.existsSync(generatorPath)) fail('SEO: sitemap absent et aucun script de génération documenté.');
+  if (fs.existsSync(sitemapPath)) {
+    const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+    for (const page of sitePages) {
+      const expected = `https://steve57000.github.io/guide-investissement/${page.href}`.replace(/\/$/, '/');
+      if (!sitemap.includes(expected)) fail(`SEO: sitemap ne contient pas "${page.href || 'index'}".`);
+    }
+  }
+}
+
+function verifyRelatedPages() {
+  const componentPath = fromRoot('src/components/RelatedPages.astro');
+  if (!fs.existsSync(componentPath)) return;
+  const content = fs.readFileSync(componentPath, 'utf8');
+  for (const match of content.matchAll(/['"]([a-z0-9-]+)['"]/g)) {
+    const href = match[1];
+    if (['epargne-securite','enveloppes','profil-allocation','commencer-50','plateformes','fiscalite','glossaire','etf','frais','crypto','declaration-documents','choisir-plateforme','sources','fiabilite','simulations','objectifs','faq'].includes(href) && !pageHrefs.has(href)) {
+      fail(`RelatedPages: href inconnu "${href}".`);
+    }
+  }
+}
+
 function verifySources() {
   const required = ['id', 'title', 'organization', 'url', 'category', 'checkedAt', 'reliabilityLevel', 'usedFor', 'refreshFrequency'];
   const allowedReliability = new Set(['officielle', 'plateforme', 'émetteur', 'pédagogique']);
@@ -361,6 +413,9 @@ function verifyWorkflow() {
 
 verifyNavigation();
 verifySitePages();
+verifySeoMetadata();
+verifyDiscoverabilityFiles();
+verifyRelatedPages();
 verifySources();
 verifyGlossary();
 verifyClaims();

@@ -1,4 +1,5 @@
 ---
+import RelatedPages from '../components/RelatedPages.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
@@ -20,8 +21,18 @@ const faqs = [
   ['Comment éviter les erreurs fiscales ?', 'Conserver les relevés, IFU, exports CSV, justificatifs crypto et informations de comptes étrangers. En cas de doute, vérifier les sources officielles ou demander l’aide d’un professionnel.'],
   ['À quelle fréquence regarder mon portefeuille ?', 'Un suivi mensuel léger ou trimestriel suffit souvent. Regarder tous les jours augmente le risque de décisions émotionnelles sans améliorer la stratégie de long terme.'],
 ];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
 ---
-<BaseLayout title="FAQ investissement | Guide Investissement 2026–2055" description="Réponses pédagogiques aux questions fréquentes pour débuter avec méthode, prudence et régularité.">
+<BaseLayout title="FAQ investissement débutant | Guide Investissement 2026–2055" description="Réponses courtes et prudentes aux questions fréquentes pour investir progressivement sans promesse de rendement." jsonLd={faqJsonLd}>
   <article class="content-page prose faq-page">
     <p class="eyebrow">Comprendre</p>
     <h1>FAQ investissement</h1>
@@ -37,5 +48,6 @@ const faqs = [
         </details>
       ))}
     </section>
+    <RelatedPages links={['commencer-50', 'epargne-securite', 'glossaire']} />
   </article>
 </BaseLayout>

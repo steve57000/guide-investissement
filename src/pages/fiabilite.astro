@@ -1,4 +1,5 @@
 ---
+import RelatedPages from '../components/RelatedPages.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EvidenceList from '../components/EvidenceList.astro';
 import { claims } from '../data/claims';
@@ -53,5 +54,6 @@ const pageByHref = new Map(sitePages.map((page) => [page.href, page]));
     <ul>{sensitivePages.map((page) => <li><a href={withBase(page)}>{pageByHref.get(page)?.title ?? page}</a></li>)}</ul>
 
     <EvidenceList page="simulations" title="Exemple de lecture d’une preuve" />
+    <RelatedPages links={['sources', 'fiscalite', 'declaration-documents']} />
   </article>
 </BaseLayout>
