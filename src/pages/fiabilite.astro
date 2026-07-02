@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EvidenceList from '../components/EvidenceList.astro';
+import { claims } from '../data/claims';
+import { sitePages } from '../data/sitePages';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
+const sensitivePages = [...new Set(claims.map((claim) => claim.page))];
+const pageByHref = new Map(sitePages.map((page) => [page.href, page]));
+---
+<BaseLayout title="Fiabilité du guide | Guide Investissement 2026–2055" description="Méthode de vérification, niveaux de preuve, limites et points à contrôler avant d’agir.">
+  <article class="content-page prose">
+    <p class="eyebrow">Guide Investissement 2026–2055</p>
+    <h1>Fiabilité du guide</h1>
+    <p class="muted">Cette page explique comment le guide sépare les faits officiels, les hypothèses pédagogiques, les exemples, les simulations et les points à vérifier.</p>
+
+    <div class="callout a-retenir"><strong>Principe central</strong><p>Une affirmation importante doit être traçable : source officielle quand elle existe, date de vérification, fréquence de revue et limite d’utilisation.</p></div>
+
+    <h2>Comment le guide vérifie ses informations</h2>
+    <ul>
+      <li>Les règles, la fiscalité et les alertes privilégient AMF, Service-Public.fr, impots.gouv.fr, Banque de France ou ABE Info Service.</li>
+      <li>Les offres de plateformes sont contrôlées sur les pages des plateformes, puis signalées comme variables.</li>
+      <li>Les ETF et fonds doivent renvoyer vers le DIC/KID, la fiche émetteur et les documents réglementaires disponibles.</li>
+      <li>Les simulations affichent leurs hypothèses et ne sont jamais présentées comme des résultats garantis.</li>
+    </ul>
+
+    <h2>Pourquoi les sources officielles sont prioritaires</h2>
+    <p>Les sources officielles sont les plus adaptées pour les obligations déclaratives, les règles fiscales, la protection des épargnants et les avertissements réglementaires. Les contenus pédagogiques du guide doivent rester cohérents avec ces sources.</p>
+
+    <h2>Pourquoi les données de plateformes changent souvent</h2>
+    <p>Une plateforme peut modifier ses frais, son univers de supports, ses documents fiscaux, ses conditions contractuelles ou son entité de rattachement. Le guide ne remplace donc jamais la brochure tarifaire, les conditions générales et l’espace client.</p>
+
+    <h2>Fait, hypothèse, simulation et recommandation pédagogique</h2>
+    <ul>
+      <li><strong>Fait officiel</strong> : information vérifiable sur une source publique compétente.</li>
+      <li><strong>Hypothèse pédagogique</strong> : simplification utilisée pour apprendre, comparer ou structurer une méthode.</li>
+      <li><strong>Simulation</strong> : calcul dépendant d’hypothèses, sans garantie de rendement.</li>
+      <li><strong>Recommandation pédagogique</strong> : règle générale de prudence, non individualisée.</li>
+    </ul>
+
+    <h2>Ce que le guide ne fait pas</h2>
+    <ul>
+      <li>Pas de conseil financier personnalisé.</li>
+      <li>Pas de promesse de rendement.</li>
+      <li>Pas de recommandation d’achat individualisée.</li>
+      <li>Pas de données de frais inventées.</li>
+    </ul>
+
+    <h2>Avant d’agir</h2>
+    <p>Relisez la page <a href={withBase('sources')}>Sources</a>, la <a href={withBase('methodologie')}>Méthodologie</a>, les documents officiels et les documents de votre plateforme. En cas de doute fiscal ou patrimonial, demandez un avis professionnel adapté à votre situation.</p>
+
+    <h2>Pages sensibles à relire régulièrement</h2>
+    <ul>{sensitivePages.map((page) => <li><a href={withBase(page)}>{pageByHref.get(page)?.title ?? page}</a></li>)}</ul>
+
+    <EvidenceList page="simulations" title="Exemple de lecture d’une preuve" />
+  </article>
+</BaseLayout>

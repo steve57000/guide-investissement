@@ -1,4 +1,5 @@
 ---
+import EvidenceList from '../components/EvidenceList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataWarning from '../components/DataWarning.astro';
 import CryptoAllocationTable from '../components/CryptoAllocationTable.astro';
@@ -88,5 +89,6 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 
     <h2>Sources et suite du parcours</h2>
     <p>Pour vérifier les règles et alertes, utilisez la page <a href={withBase('sources')}>Sources</a>, les pages AMF sur les crypto-actifs et impots.gouv.fr pour la déclaration. Pour décider si la crypto doit apparaître ou non dans votre plan, repassez par l’<a href={withBase('assistant')}>Assistant</a> avant tout achat.</p>
+    <EvidenceList page="crypto" />
   </article>
 </BaseLayout>

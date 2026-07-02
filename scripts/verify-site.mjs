@@ -52,6 +52,7 @@ function assertNonEmpty(value, message) {
 const { mainNav, understandSections, footerLinks } = loadTs('src/data/navigation.ts', ['mainNav', 'understandSections', 'footerLinks']);
 const { sitePages } = loadTs('src/data/sitePages.ts', ['sitePages']);
 const { sources } = loadTs('src/data/sources.ts', ['sources']);
+const { claims } = loadTs('src/data/claims.ts', ['claims']);
 const { allocations } = loadTs('src/data/allocations.ts', ['allocations']);
 const etfDataPath = fromRoot('src/data/etfs.ts');
 const etfs = fs.existsSync(etfDataPath) ? loadTs('src/data/etfs.ts', ['etfs']).etfs : null;
@@ -133,6 +134,55 @@ function verifySources() {
     for (const field of required) assertNonEmpty(source[field], `Sources: champ "${field}" manquant ou vide pour "${source.id || source.title || 'source inconnue'}".`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(source.checkedAt ?? '')) fail(`Sources: checkedAt invalide pour "${source.id}": "${source.checkedAt}".`);
     if (!allowedReliability.has(source.reliabilityLevel)) fail(`Sources: reliabilityLevel invalide pour "${source.id}": "${source.reliabilityLevel}".`);
+  }
+}
+
+function verifyClaims() {
+  if (!fs.existsSync(fromRoot('src/data/claims.ts'))) fail('Claims: src/data/claims.ts est absent.');
+  const required = ['id', 'page', 'claim', 'category', 'reliability', 'checkedAt', 'reviewFrequency'];
+  const allowedReliability = new Set(['officiel', 'source plateforme', 'hypothèse pédagogique', 'simulation', 'à vérifier']);
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const sensitivePages = ['epargne-securite', 'enveloppes', 'profil-allocation', 'etf', 'crypto', 'plateformes', 'choisir-plateforme', 'fiscalite', 'declaration-documents', 'frais', 'simulations', 'portefeuille-type'];
+
+  if (!Array.isArray(claims) || claims.length === 0) fail('Claims: le registre est vide ou invalide.');
+  for (const id of duplicates((claims ?? []).map((claim) => claim.id))) fail(`Claims: id dupliqué: "${id}".`);
+
+  for (const claim of claims ?? []) {
+    const label = claim?.id || claim?.claim || 'claim inconnue';
+    for (const field of required) assertNonEmpty(claim?.[field], `Claims: champ "${field}" manquant ou vide pour "${label}".`);
+    if (!Array.isArray(claim?.sourceIds) || claim.sourceIds.length === 0) fail(`Claims: sourceIds absent ou vide pour "${label}".`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(claim?.checkedAt ?? '')) fail(`Claims: checkedAt invalide pour "${label}": "${claim?.checkedAt}".`);
+    if (!allowedReliability.has(claim?.reliability)) fail(`Claims: reliability invalide pour "${label}": "${claim?.reliability}".`);
+    if (!pageHrefs.has(claim?.page)) fail(`Claims: page inconnue "${claim?.page}" pour "${label}".`);
+    for (const sourceId of claim?.sourceIds ?? []) {
+      if (!sourceById.has(sourceId)) fail(`Claims: sourceId inconnu "${sourceId}" pour "${label}".`);
+    }
+    const claimSources = (claim?.sourceIds ?? []).map((id) => sourceById.get(id)).filter(Boolean);
+    if (claim?.reliability === 'officiel' && !claimSources.some((source) => source.reliabilityLevel === 'officielle')) fail(`Claims: "${label}" officiel sans source officielle.`);
+    if (claim?.reliability === 'source plateforme' && !claimSources.some((source) => source.reliabilityLevel === 'plateforme')) fail(`Claims: "${label}" plateforme sans source plateforme.`);
+  }
+
+  for (const page of sensitivePages) {
+    if (!(claims ?? []).some((claim) => claim.page === page)) fail(`Claims: page sensible sans claim: "${page}".`);
+  }
+}
+
+function verifyStrongForbiddenPhrases() {
+  const phrases = ['rendement garanti', 'sans risque', 'meilleur placement', 'crypto obligatoire', 'performance certaine', 'aucun risque de perte'];
+  const negation = /(pas|ne\s+[^.]{0,80}|jamais|aucune promesse|ne garantit|non garanti|non garanties|faux|interdit|bloquer|bloquée|éviter|sans garantie|pas de)/i;
+  const files = ['src/pages', 'src/content/pages', 'src/components', 'src/data']
+    .flatMap((dir) => walk(fromRoot(dir)))
+    .filter((file) => /\.(astro|md|ts|tsx|js|jsx)$/.test(file));
+  for (const file of files) {
+    const content = fs.readFileSync(file, 'utf8');
+    for (const phrase of phrases) {
+      let index = content.toLowerCase().indexOf(phrase);
+      while (index !== -1) {
+        const context = content.slice(Math.max(0, index - 120), Math.min(content.length, index + phrase.length + 120));
+        if (!negation.test(context)) fail(`Formulation trop forte: "${phrase}" dans ${rel(file)}:${lineNumber(content, index)}.`);
+        index = content.toLowerCase().indexOf(phrase, index + phrase.length);
+      }
+    }
   }
 }
 
@@ -276,11 +326,13 @@ function verifyWorkflow() {
 verifyNavigation();
 verifySitePages();
 verifySources();
+verifyClaims();
 verifyAllocations();
 verifyInternalLinks();
 verifyTableWrappers();
 verifyPersonalizedPublicContent();
 verifyCryptoOptionalLanguage();
+verifyStrongForbiddenPhrases();
 verifyEtfs();
 verifyEtfPageLinks();
 verifyWorkflow();

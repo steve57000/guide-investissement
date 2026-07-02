@@ -1,16 +1,55 @@
 ---
 import type { Source } from '../data/sources';
 import { sources as defaultSources } from '../data/sources';
+import { claims } from '../data/claims';
+import { sitePages } from '../data/sitePages';
 
 type Props = { sources?: Source[]; category?: string };
 const { sources = defaultSources, category } = Astro.props;
 const now = new Date();
 const filtered = category ? sources.filter((source) => source.category === category) : sources;
 const categories = [...new Set(filtered.map((source) => source.category))];
+const reliabilityGroups = [
+  { level: 'officielle', title: 'Sources officielles', description: 'Régulateurs, administrations et services publics : à privilégier pour les règles, la fiscalité et les alertes.' },
+  { level: 'plateforme', title: 'Sources plateformes', description: 'Pages et aides de courtiers ou applications : utiles mais variables, donc à revérifier fréquemment.' },
+  { level: 'émetteur', title: 'Sources émetteurs / indices', description: 'Émetteurs ETF et fournisseurs d’indices : indispensables pour les fiches fonds, DIC/KID, coûts et méthodologies.' },
+  { level: 'pédagogique', title: 'Sources pédagogiques', description: 'Références institutionnelles utilisées pour expliquer les notions sans remplacer les textes officiels.' },
+];
+const sensitivePages = [...new Set(claims.map((claim) => claim.page))];
+const pageByHref = new Map(sitePages.map((page) => [page.href, page]));
+const claimsByPage = sensitivePages.map((page) => ({ page, pageInfo: pageByHref.get(page), claims: claims.filter((claim) => claim.page === page) }));
 const daysSince = (date: string) => Math.floor((now.getTime() - new Date(`${date}T00:00:00Z`).getTime()) / 86_400_000);
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 const needsReview = (source: Source) => daysSince(source.checkedAt) > 180 || ['Plateformes', 'Émetteurs ETF', 'Documents réglementaires', 'Fiscalité et enveloppes'].includes(source.category) || /avant|trimestrielle|loi de finances/i.test(source.refreshFrequency);
 ---
 <div class="source-list">
+  <section class="source-category">
+    <h2>Niveaux de fiabilité</h2>
+    <div class="source-grid">
+      {reliabilityGroups.map((group) => (
+        <article class="source-card">
+          <h3>{group.title}</h3>
+          <span class={`badge reliability reliability-${group.level}`}>{group.level}</span>
+          <p>{group.description}</p>
+        </article>
+      ))}
+    </div>
+    <p><strong>checkedAt</strong> indique la dernière date de contrôle éditorial. <strong>refreshFrequency</strong> indique quand la source doit être relue, notamment avant une décision, pendant la campagne déclarative ou lors d’une loi de finances.</p>
+    <p><a href={withBase('methodologie')}>Voir aussi la méthodologie</a>.</p>
+  </section>
+  <section class="source-category">
+    <h2>Résumé des claims par page sensible</h2>
+    <div class="source-grid">
+      {claimsByPage.map(({ page, pageInfo, claims: pageClaims }) => (
+        <article class="source-card">
+          <h3>{pageInfo ? <a href={withBase(page)}>{pageInfo.title}</a> : page}</h3>
+          <p class="muted">{pageClaims.length} affirmation(s) suivie(s)</p>
+          <ul>{pageClaims.map((claim) => <li><span class="badge badge-check">{claim.reliability}</span> {claim.claim}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
   {categories.map((sourceCategory) => (
     <section class="source-category" aria-labelledby={`sources-${sourceCategory.toLowerCase().replaceAll(' ', '-')}`}>
       <h2 id={`sources-${sourceCategory.toLowerCase().replaceAll(' ', '-')}`}>{sourceCategory}</h2>
