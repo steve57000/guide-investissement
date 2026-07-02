@@ -21,12 +21,14 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     <p>La conséquence pratique est simple : il ne faut pas investir en crypto si l’on ne comprend pas ce que l’on achète, comment le conserver, comment le vendre, comment le déclarer et quelle perte maximale on peut supporter.</p>
 
     <h2>Bitcoin, Ethereum, stablecoins et altcoins : quelles différences ?</h2>
-    <table><thead><tr><th>Catégorie</th><th>Idée générale</th><th>Point de vigilance</th></tr></thead><tbody>
-      <tr><td>Bitcoin</td><td>Premier grand crypto-actif, souvent présenté comme un actif monétaire numérique rare.</td><td>Volatilité, réglementation, adoption réelle, concentration de détention et absence de garantie de capital.</td></tr>
-      <tr><td>Ethereum</td><td>Blockchain programmable utilisée par des applications, smart contracts, stablecoins et protocoles décentralisés.</td><td>Risque technologique, concurrence, bugs, frais réseau et évolution du protocole.</td></tr>
-      <tr><td>Stablecoins</td><td>Jetons cherchant à suivre une devise ou un actif de référence.</td><td>Le mot “stable” ne veut pas dire garanti : risque d’émetteur, de réserve, de liquidité, de plateforme et de réglementation.</td></tr>
-      <tr><td>Altcoins spéculatives</td><td>Crypto-actifs hors Bitcoin / Ethereum, parfois liés à des projets jeunes, narratives ou communautés.</td><td>Risque extrême : perte totale, fraude, illiquidité, manipulation ou abandon du projet.</td></tr>
-    </tbody></table>
+    <div class="table-wrap" role="region" aria-label="Différences entre Bitcoin, Ethereum, stablecoins et altcoins" tabindex="0">
+      <table><thead><tr><th>Catégorie</th><th>Idée générale</th><th>Point de vigilance</th></tr></thead><tbody>
+        <tr><td>Bitcoin</td><td>Premier grand crypto-actif, souvent présenté comme un actif monétaire numérique rare.</td><td>Volatilité, réglementation, adoption réelle, concentration de détention et absence de garantie de capital.</td></tr>
+        <tr><td>Ethereum</td><td>Blockchain programmable utilisée par des applications, smart contracts, stablecoins et protocoles décentralisés.</td><td>Risque technologique, concurrence, bugs, frais réseau et évolution du protocole.</td></tr>
+        <tr><td>Stablecoins</td><td>Jetons cherchant à suivre une devise ou un actif de référence.</td><td>Le mot “stable” ne veut pas dire garanti : risque d’émetteur, de réserve, de liquidité, de plateforme et de réglementation.</td></tr>
+        <tr><td>Altcoins spéculatives</td><td>Crypto-actifs hors Bitcoin / Ethereum, parfois liés à des projets jeunes, narratives ou communautés.</td><td>Risque extrême : perte totale, fraude, illiquidité, manipulation ou abandon du projet.</td></tr>
+      </tbody></table>
+    </div>
 
     <h2>Pourquoi la crypto doit rester une poche satellite</h2>
     <p>Une poche satellite est une petite partie du patrimoine financier que l’on accepte de voir varier fortement sans mettre en danger le plan principal. Elle ne remplace pas l’épargne de sécurité, ne finance pas un projet à court terme et ne doit pas forcer à vendre les ETF au mauvais moment.</p>
@@ -65,11 +67,13 @@ const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
     <p>La source prioritaire reste <a href="https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques" rel="noreferrer">impots.gouv.fr</a>. Pour organiser les justificatifs, consultez aussi <a href={withBase('declaration-documents')}>Déclaration</a> et <a href={withBase('fiscalite')}>Fiscalité</a>.</p>
 
     <h2>N26, Revolut ou plateforme crypto séparée ?</h2>
-    <table><thead><tr><th>Solution</th><th>Intérêt possible</th><th>Limite principale</th></tr></thead><tbody>
-      <tr><td>Application bancaire ou néobanque</td><td>Simplicité d’accès, interface connue, petits montants possibles.</td><td>Frais, retrait, entité contractante, documents fiscaux et propriété opérationnelle à vérifier.</td></tr>
-      <tr><td>Plateforme crypto dédiée</td><td>Plus d’options, retraits souvent plus complets, exports parfois adaptés.</td><td>Complexité, risque plateforme, frais variables et nécessité de vérifier l’autorisation / enregistrement.</td></tr>
-      <tr><td>Wallet personnel</td><td>Contrôle direct si l’utilisateur est formé.</td><td>Perte définitive possible en cas d’erreur, sauvegarde fragile, suivi fiscal à tenir soi-même.</td></tr>
-    </tbody></table>
+    <div class="table-wrap" role="region" aria-label="Comparaison N26 Revolut plateforme crypto et wallet" tabindex="0">
+      <table><thead><tr><th>Solution</th><th>Intérêt possible</th><th>Limite principale</th></tr></thead><tbody>
+        <tr><td>Application bancaire ou néobanque</td><td>Simplicité d’accès, interface connue, petits montants possibles.</td><td>Frais, retrait, entité contractante, documents fiscaux et propriété opérationnelle à vérifier.</td></tr>
+        <tr><td>Plateforme crypto dédiée</td><td>Plus d’options, retraits souvent plus complets, exports parfois adaptés.</td><td>Complexité, risque plateforme, frais variables et nécessité de vérifier l’autorisation / enregistrement.</td></tr>
+        <tr><td>Wallet personnel</td><td>Contrôle direct si l’utilisateur est formé.</td><td>Perte définitive possible en cas d’erreur, sauvegarde fragile, suivi fiscal à tenir soi-même.</td></tr>
+      </tbody></table>
+    </div>
     <p>Pour comparer les acteurs, commencez par la page <a href={withBase('plateformes')}>Plateformes</a> et par les listes officielles de l’AMF / ABE Info Service plutôt que par des influenceurs ou des prévisions de prix.</p>
 
     <h2>Quand ne pas investir en crypto</h2>

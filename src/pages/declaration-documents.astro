@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataWarning from '../components/DataWarning.astro';
+import FiscalChecklist from '../components/FiscalChecklist.astro';
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 const documents = [
   ['Relevés PEA', 'Banque ou courtier PEA', 'Suivre les versements, retraits, positions et mouvements du plan.', 'Mensuelle ou annuelle'],
   ['Relevés CTO', 'Courtier CTO', 'Contrôler dividendes, plus-values, frais et espèces disponibles.', 'Mensuelle ou annuelle'],
@@ -32,12 +35,14 @@ const documents = [
     <p>Le bon réflexe consiste à archiver les PDF et CSV dans un dossier annuel, puis à vérifier les formulaires et notices applicables sur les sources officielles au moment de déclarer.</p>
 
     <h2>2. Documents à conserver</h2>
-    <table>
+    <div class="table-wrap" role="region" aria-label="Documents à conserver" tabindex="0">
+      <table>
       <thead><tr><th>Document</th><th>Où le trouver</th><th>Pourquoi c’est utile</th><th>Fréquence</th></tr></thead>
       <tbody>
         {documents.map(([document, source, reason, frequency]) => <tr><td><strong>{document}</strong></td><td>{source}</td><td>{reason}</td><td>{frequency}</td></tr>)}
       </tbody>
-    </table>
+      </table>
+    </div>
 
     <h2>3. PEA</h2>
     <p>À conserver : relevés annuels, versements, retraits, historique d’ordres, frais, DIC/KID des ETF, justificatifs de clôture ou de transfert si besoin.</p>
@@ -75,6 +80,20 @@ const documents = [
     </ul>
     <p>Sources officielles : <a href="https://www.impots.gouv.fr/formulaire/2086/declaration-des-plus-ou-moins-values-de-cessions-dactifs-numeriques" rel="noreferrer">impots.gouv.fr — formulaire n°2086</a> et <a href="https://www.impots.gouv.fr/particulier/questions/comment-declarer-les-plus-ou-moins-values-sur-cessions-dactifs-numeriques" rel="noreferrer">impots.gouv.fr — déclaration des cessions d’actifs numériques</a>.</p>
 
+    <h2>Dossier fiscal annuel recommandé</h2>
+    <p>Créer un dossier par année évite de dépendre uniquement des plateformes. Exemple de structure :</p>
+    <pre><code>documents/
+  2026/
+    PEA/
+    CTO/
+    Crypto/
+    IFU/
+    Releves/
+    Justificatifs/</code></pre>
+    <p>Dans chaque sous-dossier, conserver les PDF officiels, exports CSV/JSON disponibles, confirmations importantes, captures ou reçus utiles, puis une courte note listant les plateformes utilisées pendant l’année.</p>
+
+    <FiscalChecklist />
+
     <h2>7. Checklist annuelle</h2>
     <ul class="checklist">
       <li>Télécharger les IFU et relevés annuels disponibles.</li>
@@ -85,7 +104,16 @@ const documents = [
       <li>Mettre à jour les sources fiscales officielles avant de valider la déclaration.</li>
     </ul>
 
-    <h2>8. Sources officielles</h2>
+    <h2>8. Liens croisés utiles</h2>
+    <ul>
+      <li><a href={withBase('fiscalite')}>Fiscalité</a> : comprendre les grandes différences entre PEA, CTO, assurance-vie et crypto.</li>
+      <li><a href={withBase('plateformes')}>Plateformes</a> : vérifier les documents et aides fiscales disponibles selon l’acteur.</li>
+      <li><a href={withBase('crypto')}>Crypto</a> : revoir les risques, la conservation et les justificatifs propres aux actifs numériques.</li>
+      <li><a href={withBase('sources')}>Sources</a> : retrouver les références officielles à consulter.</li>
+      <li><a href={withBase('sauvegarde-donnees')}>Sauvegarde</a> : exporter ou restaurer les données locales du navigateur.</li>
+    </ul>
+
+    <h2>9. Sources officielles</h2>
     <ul>
       <li><a href="https://www.impots.gouv.fr/" rel="noreferrer">impots.gouv.fr</a></li>
       <li><a href="https://www.service-public.fr/particuliers/vosdroits/F22449" rel="noreferrer">Service-Public.fr — PEA</a></li>

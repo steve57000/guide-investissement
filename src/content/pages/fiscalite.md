@@ -4,42 +4,80 @@ description: Repères prudents sur la fiscalité française des placements, avec
 order: 7
 ---
 
-<div class="callout attention"><strong>Rappel important</strong><p>La fiscalité dépend de votre résidence fiscale, de votre situation personnelle, de la date des opérations et de la loi de finances. Vérifiez chaque année Service-Public.fr, impots.gouv.fr et, si nécessaire, un professionnel.</p></div>
+<div class="callout attention"><strong>Rappel important</strong><p>Cette page est pédagogique et s’adresse à un résident fiscal français dans une situation simple. Elle ne constitue pas un conseil fiscal personnalisé. La fiscalité dépend de votre résidence fiscale, de votre situation personnelle, de la date des opérations et de la loi de finances. Vérifiez chaque année impots.gouv.fr, Service-Public.fr et, si nécessaire, un professionnel.</p></div>
 
-## PFU, barème et prélèvements sociaux
+## Les grandes enveloppes à distinguer
 
-Depuis la réforme de 2018, de nombreux revenus mobiliers et plus-values de valeurs mobilières relèvent par défaut du prélèvement forfaitaire unique, avec possibilité d’option globale pour le barème progressif dans certains cas. Les taux et modalités peuvent changer : à vérifier sur impots.gouv.fr avant déclaration.
+Un même ETF, une même action ou une même exposition au marché ne se déclarent pas de la même façon selon l’enveloppe utilisée.
 
-Les prélèvements sociaux peuvent s’ajouter à l’impôt sur le revenu ou s’appliquer dans des enveloppes spécifiques. Ne comparez jamais deux placements sans raisonner en rendement net de fiscalité et de frais.
+- **PEA** : enveloppe réglementée dédiée aux actions européennes et à certains fonds/ETF éligibles. La fiscalité dépend notamment de l’ancienneté du plan et des retraits. Les conditions, plafonds, conséquences des retraits et prélèvements sociaux sont à vérifier sur Service-Public.fr et impots.gouv.fr.
+- **CTO** : compte-titres ordinaire sans enveloppe fiscale protectrice. Les dividendes, coupons, plus-values et moins-values doivent être suivis et déclarés selon les règles en vigueur.
+- **Assurance-vie** : enveloppe dont la fiscalité intervient surtout lors des rachats sur la part de gains. Les règles dépendent de l’ancienneté du contrat, des dates et montants de versement, du type de rachat et de la situation du souscripteur.
+- **Crypto-actifs** : actifs numériques suivis à part, avec des obligations spécifiques pour les cessions imposables, le calcul des plus ou moins-values et certains comptes ouverts auprès d’acteurs étrangers.
 
-## PEA
+## PEA : avant et après 5 ans
 
-Le PEA est une enveloppe dédiée aux actions européennes et à certains fonds/ETF éligibles. La fiscalité dépend notamment de la durée de détention du plan et des retraits. Même lorsque l’impôt sur le revenu est favorable après la durée prévue par la réglementation, les prélèvements sociaux restent un point à vérifier. Conditions, plafonds et conséquences des retraits : à vérifier sur Service-Public.fr.
+Le PEA est souvent utilisé pour investir à long terme, mais il ne faut pas résumer sa fiscalité à une phrase trop simple.
 
-## CTO
+- **Avant 5 ans** : un retrait peut avoir des conséquences fiscales et peut entraîner la clôture du plan selon les cas. Les gains peuvent être imposables selon les règles en vigueur : à vérifier sur Service-Public.fr avant toute opération.
+- **Après 5 ans** : le régime est généralement plus favorable sur l’impôt sur le revenu, mais les prélèvements sociaux restent un point à vérifier. Les retraits, versements futurs et conséquences pratiques doivent être contrôlés avant d’agir.
+- **Dans tous les cas** : conserver les relevés, dates de versement, retraits, transferts, frais, IFU ou synthèses fiscales fournis par l’établissement.
 
-Le compte-titres ordinaire n’est pas une enveloppe défiscalisante. Les dividendes, coupons et plus-values sont généralement imposables. Un intermédiaire français fournit souvent un IFU, mais l’investisseur reste responsable de sa déclaration. Avec un courtier étranger, la déclaration peut être plus complexe : revenus étrangers, formulaires annexes et comptes à déclarer le cas échéant.
+## CTO : dividendes, plus-values et option fiscale
+
+Le CTO demande plus de discipline documentaire, car il ne neutralise pas la fiscalité annuelle.
+
+- **Dividendes et coupons** : ils peuvent être soumis à une fiscalité lors de leur perception. L’IFU d’un établissement français aide au rapprochement, mais il faut contrôler les montants, notamment en présence de titres étrangers ou de retenues à la source.
+- **Plus-values et moins-values** : elles se calculent lors des ventes ou opérations imposables selon les règles de l’année. Les prix d’achat, dates, frais, quantités et devises doivent être traçables.
+- **PFU ou barème** : de nombreux revenus mobiliers et plus-values relèvent par défaut du prélèvement forfaitaire unique, avec une option globale possible pour le barème progressif selon la situation. Ne pas choisir automatiquement : à vérifier sur impots.gouv.fr avec les revenus de l’année.
+- **Courtier étranger** : la déclaration peut nécessiter des formulaires supplémentaires pour revenus étrangers, comptes à l’étranger ou absence d’IFU français.
 
 ## Assurance-vie
 
-L’assurance-vie est une enveloppe fiscale dont l’imposition intervient principalement lors des rachats sur la part de gains. Les règles dépendent notamment de l’ancienneté du contrat, de la date et du montant des versements, du type de rachat et de la situation du souscripteur. Les abattements, taux et prélèvements sociaux sont à vérifier sur impots.gouv.fr avant toute opération.
+L’assurance-vie n’est pas un PEA et n’est pas un CTO. Les arbitrages internes, les rachats, les unités de compte, le fonds en euros et les prélèvements sociaux suivent des règles propres.
+
+Avant un rachat, vérifier sur impots.gouv.fr ou Service-Public.fr : ancienneté du contrat, date des versements, part de gains, abattements éventuels, fiscalité applicable et prélèvements sociaux. Les taux et seuils peuvent évoluer : à vérifier sur impots.gouv.fr.
 
 ## Crypto-actifs
 
-Les cessions d’actifs numériques réalisées par un particulier peuvent générer une plus-value imposable. La déclaration peut nécessiter un calcul détaillé des cessions et l’utilisation de formulaires dédiés. Les comptes d’actifs numériques ouverts, détenus, utilisés ou clos à l’étranger peuvent devoir être déclarés. Vérifiez les notices impots.gouv.fr de l’année concernée.
+Pour un résident fiscal français, les crypto-actifs exigent un historique détaillé.
 
-## IFU
+- **Cessions imposables** : vendre des crypto-actifs contre de la monnaie ayant cours légal peut déclencher une déclaration et une imposition selon les règles de l’année.
+- **Échanges crypto/crypto** : leur traitement doit être vérifié sur impots.gouv.fr et dans la notice applicable à l’année concernée ; ne pas supposer que l’absence d’euro simplifie tout.
+- **Comptes étrangers éventuels** : les comptes d’actifs numériques ouverts, détenus, utilisés ou clos auprès d’acteurs étrangers peuvent devoir être déclarés selon la situation.
+- **Justificatifs** : conserver exports CSV/JSON, historiques de transactions, confirmations importantes, adresses de wallets, dépôts, retraits, frais et virements bancaires associés.
 
-L’IFU, ou imprimé fiscal unique, récapitule les revenus mobiliers transmis par certains établissements. Il facilite la déclaration mais ne dispense pas de contrôler les montants, surtout en cas de transferts, titres étrangers, courtier non français ou opérations complexes.
+## Importance de l’IFU
 
-## Déclaration des comptes étrangers
+L’IFU, ou imprimé fiscal unique, récapitule les revenus mobiliers et certaines opérations transmis par un établissement. Il est précieux pour rapprocher les montants préremplis, mais il ne dispense jamais de vérifier.
 
-Les comptes bancaires, comptes d’actifs numériques ou comptes d’investissement situés à l’étranger peuvent être soumis à déclaration annuelle selon leur nature et leur usage. Les obligations exactes, formulaires et sanctions sont à vérifier sur impots.gouv.fr.
+Contrôler en particulier : dividendes, intérêts, plus-values, moins-values, retenues à la source, frais, transferts de titres et opérations réalisées chez plusieurs intermédiaires. En l’absence d’IFU, ou avec un courtier étranger, l’investisseur doit reconstituer les éléments à partir des relevés et exports.
 
-## Méthode de mise à jour annuelle
+## Importance des justificatifs
 
-1. Relire les pages Service-Public.fr sur PEA, assurance-vie et valeurs mobilières.
-2. Relire les notices impots.gouv.fr de la campagne déclarative.
-3. Vérifier les formulaires utiles : 2042, 2042 C, 2074, 2086, 3916/3916-bis selon situation.
-4. Mettre à jour les dates de consultation dans la page Sources.
-5. Supprimer tout chiffre devenu incertain plutôt que de publier une information périmée.
+Une bonne déclaration se prépare toute l’année. Les justificatifs permettent de répondre à trois questions simples : quand l’opération a eu lieu, pour quel montant, avec quels frais et dans quelle enveloppe.
+
+Conserver notamment : relevés PEA, relevés CTO, IFU, confirmations d’ordres, relevés de dividendes, historiques de plus-values et moins-values, documents crypto, exports CSV/JSON, relevés bancaires, captures ou PDF de confirmations importantes. La page [Déclaration](declaration-documents) propose une méthode de classement annuelle.
+
+## Erreurs fréquentes à éviter
+
+- Confondre PEA, CTO, assurance-vie et crypto alors que les règles déclaratives diffèrent.
+- Se fier uniquement à une application sans télécharger les documents annuels.
+- Oublier de comparer IFU, relevés et montants préremplis.
+- Ignorer les comptes ou revenus étrangers éventuels.
+- Perdre les exports crypto, surtout après fermeture d’un compte ou changement de plateforme.
+- Choisir PFU ou barème sans vérifier l’impact global sur impots.gouv.fr.
+- Publier ou utiliser une règle fiscale ancienne sans vérifier la campagne déclarative en cours.
+
+## Liens croisés utiles
+
+- [Déclaration](declaration-documents) : préparer les documents, IFU, exports et justificatifs.
+- [PEA / Plateformes](plateformes) : comparer les acteurs, documents disponibles et limites opérationnelles.
+- [Crypto](crypto) : comprendre les risques, la conservation et les obligations spécifiques à vérifier.
+- [Sources](sources) : retrouver les références officielles et leur fréquence de mise à jour.
+
+## Sources officielles à vérifier chaque année
+
+Les règles fiscales sont variables. Avant de déclarer ou de réaliser une opération importante, vérifier les pages officielles de l’année concernée : impots.gouv.fr, Service-Public.fr, AMF et Banque de France / Mes Questions d’Argent pour la pédagogie financière.
+
+En cas de doute ou de situation complexe, demander un avis professionnel plutôt que d’appliquer une règle générale à une situation personnelle.

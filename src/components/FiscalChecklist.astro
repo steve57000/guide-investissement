@@ -1,0 +1,24 @@
+---
+const sections = [
+  ['Avant d’investir', ['Identifier l’enveloppe envisagée : PEA, CTO, assurance-vie ou crypto.', 'Vérifier frais, risques, documents disponibles et fiscalité générale sur sources officielles.', 'Noter pourquoi l’investissement est compatible avec l’horizon et l’épargne de sécurité.']],
+  ['Pendant l’année', ['Télécharger relevés, confirmations d’ordres, dividendes, frais et exports CSV/JSON disponibles.', 'Conserver les justificatifs de dépôts, retraits, transferts et changements de plateforme.', 'Mettre à jour un dossier annuel sans attendre la période de déclaration.']],
+  ['Au moment de déclarer', ['Comparer IFU, relevés, montants préremplis et formulaires utiles.', 'Vérifier les règles en vigueur sur impots.gouv.fr et Service-Public.fr.', 'Documenter les plus-values, moins-values, revenus étrangers et comptes étrangers éventuels.']],
+  ['Après déclaration', ['Archiver l’avis, la déclaration validée, les PDF/CSV et les justificatifs utilisés.', 'Conserver une note des arbitrages et points à vérifier l’année suivante.', 'Sauvegarder le dossier fiscal annuel sur au moins deux supports.']],
+];
+---
+<section class="fiscal-checklist" aria-labelledby="fiscal-checklist-title">
+  <div class="fiscal-checklist__intro">
+    <p class="eyebrow">Checklist fiscale</p>
+    <h2 id="fiscal-checklist-title">Les réflexes à garder toute l’année</h2>
+  </div>
+  <div class="fiscal-checklist__grid">
+    {sections.map(([title, items]) => (
+      <article class="fiscal-checklist__card">
+        <h3>{title}</h3>
+        <ul>
+          {items.map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
