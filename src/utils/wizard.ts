@@ -63,8 +63,8 @@ export const buildAssistantAllocation = (
   const priority = getPriorityMessage(security, horizon);
   const base = centralizedAllocation(amount);
 
-  if (security !== 'Oui') warnings.push('Épargne de sécurité incomplète : préparer le PEA peut être utile, mais il ne faut pas accélérer les achats risqués.');
-  if (horizon === 'moins de 5 ans') warnings.push('Horizon inférieur à 5 ans : ETF actions et crypto peuvent être trop volatils ; sécuriser l’argent nécessaire à court terme.');
+  if (security !== 'Oui') warnings.push('Épargne de sécurité incomplète : profil prudent par défaut, préparer le PEA peut être utile, mais il ne faut pas accélérer les achats risqués.');
+  if (horizon === 'moins de 5 ans') warnings.push('Horizon inférieur à 5 ans : profil prudent par défaut, ETF actions et crypto peuvent être trop volatils ; sécuriser l’argent nécessaire à court terme.');
   if (risk === 'prudente') warnings.push('Profil prudent : crypto optionnelle, pas prioritaire.');
 
   if (crypto === 'Non') {

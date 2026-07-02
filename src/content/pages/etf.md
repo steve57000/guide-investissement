@@ -8,6 +8,8 @@ order: 3
 
 <div class="callout a-retenir"><strong>À retenir</strong><p>Pour débuter, un ETF Monde bien compris peut souvent suffire. L’objectif n’est pas d’avoir le portefeuille le plus compliqué, mais une méthode répétable, contrôlable et compatible avec votre horizon.</p></div>
 
+Pour choisir la part d’ETF dans un plan, commencer par le [profil de risque & allocation](profil-allocation).
+
 ## Qu’est-ce qu’un ETF ?
 
 Un **ETF** — aussi appelé tracker — est un fonds coté en bourse qui cherche à reproduire la performance d’un indice : actions mondiales, grandes entreprises américaines, obligations, secteur particulier, etc. Acheter une part d’ETF revient à acheter une exposition à un panier de titres, sans devoir sélectionner chaque action une par une.

@@ -106,7 +106,7 @@ Une urgence est précisément la raison d’être de cette réserve. La bonne r�
 
 ## Après la réserve : choisir une enveloppe
 
-Une fois la réserve suffisamment cadrée, l’étape suivante consiste à choisir le bon contenant pour l’investissement : PEA, CTO, assurance-vie ou poche crypto séparée. La page [Enveloppes d’investissement](enveloppes) aide à distinguer livret de sécurité, support et enveloppe avant de choisir une plateforme.
+Une fois la réserve suffisamment cadrée, l’étape suivante consiste à choisir le bon contenant pour l’investissement : PEA, CTO, assurance-vie ou poche crypto séparée. La page [Enveloppes d’investissement](enveloppes), puis la page [Profil de risque & allocation](profil-allocation), aident à distinguer livret de sécurité, support et enveloppe avant de choisir une plateforme.
 
 ## Quand commencer à investir en parallèle
 

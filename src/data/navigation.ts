@@ -18,7 +18,7 @@ export const mainNav: NavLink[] = [
 
 export const understandSections: NavSection[] = [
   { title: 'Bases', links: [['faq', 'FAQ'], ['epargne-securite', 'Épargne de sécurité'], ['enveloppes', 'Enveloppes'], ['placements', 'Placements'], ['etf', 'ETF'], ['crypto', 'Crypto'], ['methodologie', 'Méthodologie']] },
-  { title: 'Méthode', links: [['choisir-plateforme', 'Choisir plateforme'], ['reequilibrage', 'Rééquilibrage'], ['scenarios-crise', 'Crises'], ['strategie-sortie', 'Quand vendre'], ['objectifs', 'Objectifs']] },
+  { title: 'Méthode', links: [['choisir-plateforme', 'Choisir plateforme'], ['profil-allocation', 'Profil & allocation'], ['reequilibrage', 'Rééquilibrage'], ['scenarios-crise', 'Crises'], ['strategie-sortie', 'Quand vendre'], ['objectifs', 'Objectifs']] },
   { title: 'Suivi', links: [['suivi-portefeuille', 'Suivi portefeuille'], ['journal-investissement', 'Journal'], ['sauvegarde-donnees', 'Sauvegarde']] },
   { title: 'Fiscalité', links: [['fiscalite', 'Fiscalité'], ['declaration-documents', 'Déclaration'], ['frais', 'Frais'], ['sources', 'Sources']] },
   { title: 'Outils', links: [['portefeuille-type', 'Portefeuille type'], ['export-pdf', 'Export PDF'], ['plan-du-site', 'Plan du site']] },

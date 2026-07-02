@@ -89,6 +89,10 @@ Ordre pédagogique recommandé :
 
 Un débutant peut donc commencer modestement : réserve disponible d’abord, puis versement régulier sur une seule enveloppe principale, puis compléments éventuels quand la situation devient plus claire.
 
+## Étape suivante
+
+Après le choix du cadre, vérifier le [profil de risque & allocation](profil-allocation) avant de retenir un portefeuille type ou une plateforme.
+
 ## Sources à vérifier
 
 Pour toute donnée variable, vérifier les sources officielles avant décision : Service-Public.fr pour le PEA, l’assurance-vie et les livrets réglementés ; impots.gouv.fr pour les revenus mobiliers, plus-values et actifs numériques ; AMF et Mes Questions d’Argent pour les repères pédagogiques sur les placements, les risques et les documents à lire.
