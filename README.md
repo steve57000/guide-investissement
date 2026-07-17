@@ -4,10 +4,10 @@ Site Astro/TypeScript éducatif pour construire progressivement un patrimoine à
 
 ## Commandes locales
 
-Installer les dépendances :
+Installer exactement les dépendances verrouillées :
 
 ```bash
-npm install
+npm ci
 ```
 
 Lancer le serveur de développement :
@@ -29,6 +29,16 @@ npm run preview
 ```
 
 Le build Astro génère le site statique dans `dist/`. Il ne faut pas créer manuellement de `index.html` à la racine du dépôt.
+
+## État de publication
+
+Revue éditoriale et technique effectuée le **17 juillet 2026** : fiscalité 2026, principales plateformes, allocations, calculs de simulation, métadonnées, liens internes et build GitHub Pages.
+
+- Les allocations proposées donnent la priorité aux ETF Monde et plafonnent la poche crypto facultative à 10 %.
+- Toutes les projections convertissent le taux annuel en taux mensuel équivalent avec la même fonction centralisée.
+- Les comparatifs de plateformes distinguent données officielles et appréciations pédagogiques.
+- Le contenu fiscal renvoie vers les sources administratives et rappelle qu'il doit être vérifié avant toute décision.
+- Le contrôle complet de publication se lance avec `npm run check`.
 
 
 ## Données locales et confidentialité
@@ -66,17 +76,17 @@ Le site est configuré pour GitHub Pages avec :
 - `site: "https://steve57000.github.io"`
 - `base: "/guide-investissement"`
 
-GitHub Pages doit être activé manuellement une seule fois dans `Settings > Pages > Source: GitHub Actions`. Le workflow `.github/workflows/deploy.yml` se déclenche ensuite à chaque push sur `main`, installe Node.js 24, installe les dépendances avec `npm ci` si `package-lock.json` existe ou `npm install` sinon, exécute les contrôles et `npm run build`, puis publie le dossier `dist` généré par Astro sur GitHub Pages. Le workflow déploie le site, mais n’active pas GitHub Pages à la place des réglages du dépôt.
+GitHub Pages doit être activé manuellement une seule fois dans `Settings > Pages > Source: GitHub Actions`. Le workflow `.github/workflows/deploy.yml` se déclenche ensuite à chaque push sur `main`, installe Node.js 24, exécute `npm ci`, les contrôles, le build, puis une vérification du site statique généré avant de publier `dist` sur GitHub Pages. Le workflow déploie le site, mais n’active pas GitHub Pages à la place des réglages du dépôt.
 
 URL finale attendue : https://steve57000.github.io/guide-investissement/
 
-> Le contenu est éducatif et ne constitue pas un conseil financier personnalisé. Les pages prévoient des zones de sources officielles avant ajout de données chiffrées.
+> Le contenu est éducatif et ne constitue pas un conseil financier personnalisé. Les informations variables doivent être revérifiées dans les sources officielles avant toute décision.
 
 ## SEO et découvrabilité
 
 Le site vise une indexation propre comme guide éducatif gratuit et fiable, sans promesse de rendement ni statut professionnel inventé.
 
-- Les métadonnées globales, Open Graph, Twitter/X Card et JSON-LD `WebSite`, `WebPage`, `BreadcrumbList` et `Organization` sobre sont centralisées dans `src/layouts/BaseLayout.astro`.
+- Les métadonnées globales, Open Graph, Twitter/X Card et JSON-LD `WebSite`, `WebPage`, `BreadcrumbList` et `CreativeWork` sont centralisées dans `src/layouts/BaseLayout.astro`.
 - Les pages spécialisées peuvent ajouter leur JSON-LD : la FAQ expose `FAQPage` et le glossaire expose `DefinedTermSet` avec les termes visibles.
 - `public/robots.txt` autorise l’indexation et pointe vers le sitemap public GitHub Pages.
 - `scripts/generate-sitemap.mjs` génère `public/sitemap.xml` à partir de `src/data/sitePages.ts`, afin que les pages référencées restent synchronisées.
@@ -111,6 +121,18 @@ npm run build
 ```
 
 Génère le site statique Astro et permet de valider que les pages se compilent correctement avant déploiement.
+
+```bash
+npm run verify:dist
+```
+
+Contrôle le HTML produit : titres principaux, langue, descriptions, URL canoniques, lien d'évitement, liens internes, ressources et sitemap.
+
+```bash
+npm run check
+```
+
+Enchaîne les tests, le build et la vérification de `dist/`. C'est la commande à exécuter avant chaque publication.
 
 ## Images et métadonnées
 

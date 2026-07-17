@@ -65,8 +65,8 @@ assertNoCrypto(cryptoRefused100);
 assert.equal(cryptoRefused100.etfPercentage, 100, 'Crypto refused plan must remain 100% outside crypto');
 
 const limitedCrypto = recommendation({ amount: 50, crypto: 'Oui, petite poche BTC/ETH' });
-assertAllocation(limitedCrypto, { etfMonde: 35, bitcoin: 10, ethereum: 5 });
-assert.ok(limitedCrypto.bitcoin + limitedCrypto.ethereum <= 15, 'Accepted crypto allocation for 50 €/month must stay small and limited');
+assertAllocation(limitedCrypto, { etfMonde: 45, bitcoin: 5, ethereum: 0 });
+assert.ok(limitedCrypto.bitcoin + limitedCrypto.ethereum <= 5, 'Accepted crypto allocation for 50 €/month must stay at or below 10%');
 assert.match(limitedCrypto.explanation.toLowerCase(), /petite poche/);
 
 const noSecurity = recommendation({ security: 'Non', crypto: 'Oui, petite poche BTC/ETH' });

@@ -1,8 +1,13 @@
 ---
 import { featuredAllocations } from '../data/allocations';
 const euro = (value: number) => `${value.toLocaleString('fr-FR')} €`;
-const badges: Record<number, string> = { 50: 'Débutant', 100: 'PEA + Crypto', 200: 'Long terme' };
+const badges: Record<number, string> = { 50: 'Départ progressif', 100: '90 % ETF', 200: 'Long terme' };
+const allocationSummary = (plan: (typeof featuredAllocations)[number]) => [
+  `${euro(plan.etfMonde)} ETF Monde`,
+  plan.bitcoin > 0 ? `${euro(plan.bitcoin)} Bitcoin` : '',
+  plan.ethereum > 0 ? `${euro(plan.ethereum)} Ethereum` : '',
+].filter(Boolean).join(' • ');
 ---
 <div class="grid">
-  {featuredAllocations.map((plan) => <article class="card plan-card"><span class="badge">{badges[plan.total]}</span><h3>{euro(plan.total)}/mois</h3><p class="allocation">{euro(plan.etfMonde)} ETF Monde • {euro(plan.bitcoin)} Bitcoin • {euro(plan.ethereum)} Ethereum</p><p class="muted">{plan.objective}</p><div class="mini-chart" aria-hidden="true"><i style={`height:${plan.etfPercentage}%`} /><i style={`height:${Math.max(20, plan.bitcoinPercentage * 3)}%`} /><i style={`height:${Math.max(16, plan.ethereumPercentage * 3)}%`} /></div></article>)}
+  {featuredAllocations.map((plan) => <article class="card plan-card"><span class="badge">{badges[plan.total]}</span><h3>{euro(plan.total)}/mois</h3><p class="allocation">{allocationSummary(plan)}</p><p class="muted">{plan.objective}</p><div class="mini-chart" aria-hidden="true"><i style={`height:${plan.etfPercentage}%`} />{plan.bitcoinPercentage > 0 && <i style={`height:${Math.max(20, plan.bitcoinPercentage * 3)}%`} />}{plan.ethereumPercentage > 0 && <i style={`height:${Math.max(16, plan.ethereumPercentage * 3)}%`} />}</div></article>)}
 </div>

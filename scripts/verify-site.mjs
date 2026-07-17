@@ -56,6 +56,8 @@ const glossaryDataPath = fromRoot('src/data/glossary.ts');
 const glossaryTerms = fs.existsSync(glossaryDataPath) ? loadTs('src/data/glossary.ts', ['glossaryTerms']).glossaryTerms : null;
 const { claims } = loadTs('src/data/claims.ts', ['claims']);
 const { allocations } = loadTs('src/data/allocations.ts', ['allocations']);
+const { calculateCompoundProjection, annualRateToMonthlyRate } = loadTs('src/utils/compound.ts', ['calculateCompoundProjection', 'annualRateToMonthlyRate']);
+const { platforms } = loadTs('src/data/platforms.ts', ['platforms']);
 const etfDataPath = fromRoot('src/data/etfs.ts');
 const etfs = fs.existsSync(etfDataPath) ? loadTs('src/data/etfs.ts', ['etfs']).etfs : null;
 const analyticsEventsPath = fromRoot('src/data/analyticsEvents.ts');
@@ -291,7 +293,49 @@ function verifyAllocations() {
     if (sum !== allocation.total) fail(`Allocations: total ${allocation.total} incohérent, somme=${sum}.`);
     const percentSum = allocation.etfPercentage + allocation.bitcoinPercentage + allocation.ethereumPercentage;
     if (Math.abs(percentSum - 100) > 0.2) fail(`Allocations: pourcentages incohérents pour total ${allocation.total}, somme=${percentSum}%.`);
+    const cryptoPercentage = allocation.bitcoinPercentage + allocation.ethereumPercentage;
+    if (cryptoPercentage > 10.1) fail(`Allocations: la poche crypto dépasse le plafond pédagogique de 10 % pour total ${allocation.total} (${cryptoPercentage}%).`);
   }
+}
+
+function verifyCalculations() {
+  const monthlyRate = annualRateToMonthlyRate(0.06);
+  const reconstructedAnnualRate = Math.pow(1 + monthlyRate, 12) - 1;
+  if (Math.abs(reconstructedAnnualRate - 0.06) > 1e-10) fail('Calculs: la conversion du taux annuel effectif en taux mensuel est incohérente.');
+
+  const referenceCases = [
+    { monthly: 50, years: 30, annualRate: 0.04, expected: 34300 },
+    { monthly: 50, years: 30, annualRate: 0.06, expected: 48700 },
+    { monthly: 50, years: 30, annualRate: 0.08, expected: 70400 },
+  ];
+  for (const reference of referenceCases) {
+    const actual = calculateCompoundProjection(reference).nominalCapital;
+    if (Math.abs(actual - reference.expected) > 100) {
+      fail(`Calculs: projection 50 €/mois sur 30 ans à ${reference.annualRate * 100} % incohérente (${Math.round(actual)} € au lieu d’environ ${reference.expected} €).`);
+    }
+  }
+
+  const starterContent = read('src/content/pages/commencer-50.md');
+  if (starterContent.includes('data-simulator') || /\|\s*5 ans\s*\|/.test(starterContent)) {
+    fail('Calculs: commencer-50.md ne doit pas dupliquer manuellement le simulateur ou les tableaux générés.');
+  }
+}
+
+function verifyPlatforms() {
+  if (!Array.isArray(platforms) || platforms.length === 0) {
+    fail('Plateformes: src/data/platforms.ts est vide ou invalide.');
+    return;
+  }
+  for (const platform of platforms) {
+    assertNonEmpty(platform?.name, 'Plateformes: plateforme sans nom.');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(platform?.verifiedAt ?? '')) fail(`Plateformes: verifiedAt invalide pour "${platform?.name}".`);
+    if (!Array.isArray(platform?.officialSources) || platform.officialSources.length === 0) fail(`Plateformes: aucune source officielle pour "${platform?.name}".`);
+    for (const score of ['beginnerScore', 'longTermScore', 'frenchTaxScore', 'simplicityScore']) {
+      if (!Number.isInteger(platform?.[score]) || platform[score] < 1 || platform[score] > 5) fail(`Plateformes: score "${score}" invalide pour "${platform?.name}".`);
+    }
+  }
+  const n26 = platforms.find((platform) => platform.name === 'N26');
+  if (n26?.pea !== 'oui') fail('Plateformes: le PEA N26 officiellement disponible en France doit être marqué "oui".');
 }
 
 function walk(dir) {
@@ -441,6 +485,7 @@ function verifyWorkflow() {
   if (workflow.includes('enablement: true')) fail('Workflow: .github/workflows/deploy.yml contient encore "enablement: true".');
   if (!workflow.includes('npm run build')) fail('Workflow: npm run build est absent de deploy.yml.');
   if (!workflow.includes('npm run test')) fail('Workflow: npm run test est absent de deploy.yml.');
+  if (workflow.indexOf('npm run test') > workflow.indexOf('npm run build')) fail('Workflow: les tests doivent être exécutés avant le build de publication.');
 }
 
 verifyNavigation();
@@ -452,6 +497,8 @@ verifySources();
 verifyGlossary();
 verifyClaims();
 verifyAllocations();
+verifyCalculations();
+verifyPlatforms();
 verifyInternalLinks();
 verifyTableWrappers();
 verifyPersonalizedPublicContent();

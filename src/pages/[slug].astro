@@ -9,6 +9,8 @@ import EtfComparisonTable from '../components/EtfComparisonTable.astro';
 import FiscalChecklist from '../components/FiscalChecklist.astro';
 import EvidenceList from '../components/EvidenceList.astro';
 import RelatedPages from '../components/RelatedPages.astro';
+import SimulationTables from '../components/SimulationTables.astro';
+import Simulator from '../components/Simulator.astro';
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
   return pages
@@ -35,7 +37,12 @@ const relatedPages = ['epargne-securite', 'enveloppes', 'etf', 'plateformes', 'f
     {page.id === 'fiscalite' && <FiscalChecklist />}
     {page.id === 'etf' && <EtfComparisonTable />}
     {page.id === 'sources' && <SourceList />}
-    {page.id === 'commencer-50' && <><h2>Allocations officielles centralisées</h2><AllocationTable /></>}
+    {page.id === 'commencer-50' && <>
+      <h2>Allocations pédagogiques centralisées</h2>
+      <AllocationTable />
+      <SimulationTables />
+      <section class="section"><Simulator /></section>
+    </>}
     {page.id === 'plan-action' && <><h2>Allocation de départ officielle</h2><AllocationTable /></>}
     {evidencePages.includes(page.id) && <EvidenceList page={page.id} />}
     {relatedPages.includes(page.id) && <RelatedPages currentPage={page.id} />}

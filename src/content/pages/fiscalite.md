@@ -6,6 +6,8 @@ order: 7
 
 <div class="callout attention"><strong>Rappel important</strong><p>Cette page est pédagogique et s’adresse à un résident fiscal français dans une situation simple. Elle ne constitue pas un conseil fiscal personnalisé. La fiscalité dépend de votre résidence fiscale, de votre situation personnelle, de la date des opérations et de la loi de finances. Vérifiez chaque année impots.gouv.fr, Service-Public.fr et, si nécessaire, un professionnel.</p></div>
 
+<div class="callout a-retenir"><strong>Repère 2026 vérifié le 17 juillet</strong><p>Depuis le 1er janvier 2026, Service-Public.fr indique un PFU de <strong>31,4 %</strong> sur les plus-values mobilières concernées : 12,8 % d’impôt sur le revenu et 18,6 % de prélèvements sociaux. L’option globale pour le barème progressif reste possible. Ce taux ne s’applique pas mécaniquement aux gains conservés dans une enveloppe comme le PEA.</p></div>
+
 ## Les grandes enveloppes à distinguer
 
 Pour une vue débutant avant fiscalité détaillée, lire aussi [Enveloppes d’investissement](enveloppes), qui compare PEA, CTO, assurance-vie, livrets et crypto.
@@ -32,7 +34,7 @@ Le CTO demande plus de discipline documentaire, car il ne neutralise pas la fisc
 
 - **Dividendes et coupons** : ils peuvent être soumis à une fiscalité lors de leur perception. L’IFU d’un établissement français aide au rapprochement, mais il faut contrôler les montants, notamment en présence de titres étrangers ou de retenues à la source.
 - **Plus-values et moins-values** : elles se calculent lors des ventes ou opérations imposables selon les règles de l’année. Les prix d’achat, dates, frais, quantités et devises doivent être traçables.
-- **PFU ou barème** : de nombreux revenus mobiliers et plus-values relèvent par défaut du prélèvement forfaitaire unique, avec une option globale possible pour le barème progressif selon la situation. Ne pas choisir automatiquement : à vérifier sur impots.gouv.fr avec les revenus de l’année.
+- **PFU ou barème** : pour les plus-values mobilières concernées, le PFU est de 31,4 % depuis le 1er janvier 2026 (12,8 % d’impôt sur le revenu + 18,6 % de prélèvements sociaux). Une option globale pour le barème progressif reste possible selon la situation. Ne pas choisir automatiquement : comparer l’impact sur l’ensemble des revenus de l’année.
 - **Courtier étranger** : la déclaration peut nécessiter des formulaires supplémentaires pour revenus étrangers, comptes à l’étranger ou absence d’IFU français.
 
 ## Assurance-vie
@@ -46,6 +48,7 @@ Avant un rachat, vérifier sur impots.gouv.fr ou Service-Public.fr : ancienneté
 Pour un résident fiscal français, les crypto-actifs exigent un historique détaillé.
 
 - **Cessions imposables** : vendre des crypto-actifs contre de la monnaie ayant cours légal peut déclencher une déclaration et une imposition selon les règles de l’année.
+- **Seuil annuel** : la brochure fiscale 2026 prévoit une exonération lorsque la somme des prix de cession du foyer n’excède pas 305 € sur l’année ; au-delà, l’ensemble des cessions concernées entre dans le calcul. Vérifier le millésime applicable avant de déclarer.
 - **Échanges crypto/crypto** : leur traitement doit être vérifié sur impots.gouv.fr et dans la notice applicable à l’année concernée ; ne pas supposer que l’absence d’euro simplifie tout.
 - **Comptes étrangers éventuels** : les comptes d’actifs numériques ouverts, détenus, utilisés ou clos auprès d’acteurs étrangers peuvent devoir être déclarés selon la situation.
 - **Justificatifs** : conserver exports CSV/JSON, historiques de transactions, confirmations importantes, adresses de wallets, dépôts, retraits, frais et virements bancaires associés.
@@ -82,6 +85,10 @@ Conserver notamment : relevés PEA, relevés CTO, IFU, confirmations d’ordres,
 ## Sources officielles à vérifier chaque année
 
 Les règles fiscales sont variables. Avant de déclarer ou de réaliser une opération importante, vérifier les pages officielles de l’année concernée : impots.gouv.fr, Service-Public.fr, AMF et Banque de France / Mes Questions d’Argent pour la pédagogie financière.
+
+- [Service-Public.fr — plus-values sur valeurs mobilières](https://www.service-public.fr/particuliers/vosdroits/F21618)
+- [Service-Public.fr — imposition du PEA](https://www.service-public.fr/particuliers/vosdroits/F22449)
+- [impots.gouv.fr — formulaire 2086, millésime 2026](https://www.impots.gouv.fr/formulaire/2086/declaration-des-plus-ou-moins-values-de-cessions-dactifs-numeriques)
 
 En cas de doute ou de situation complexe, demander un avis professionnel plutôt que d’appliquer une règle générale à une situation personnelle.
 - [Glossaire](glossaire) pour clarifier PFU, IFU, dividende, plus-value et enveloppes avant de vérifier les règles officielles.

@@ -14,14 +14,14 @@ export type Allocation = {
 const horizon = '10 ans minimum, idéalement 15–30 ans';
 
 const rawAllocations = [
-  { total: 50, etfMonde: 35, bitcoin: 10, ethereum: 5, riskLevel: 'Modéré à dynamique', objective: "Installer l'habitude sans complexité, avec crypto optionnelle." },
-  { total: 75, etfMonde: 55, bitcoin: 15, ethereum: 5, riskLevel: 'Modéré à dynamique', objective: 'Consolider la régularité avec une crypto optionnelle et limitée.' },
-  { total: 100, etfMonde: 75, bitcoin: 15, ethereum: 10, riskLevel: 'Modéré à dynamique', objective: 'Construire un socle plus solide, crypto à 0 % possible.' },
-  { total: 150, etfMonde: 115, bitcoin: 20, ethereum: 15, riskLevel: 'Dynamique maîtrisé', objective: 'Accélérer la boule de neige patrimoniale.' },
-  { total: 200, etfMonde: 155, bitcoin: 30, ethereum: 15, riskLevel: 'Dynamique maîtrisé', objective: 'Accélérer sans surpondérer la crypto.' },
-  { total: 300, etfMonde: 235, bitcoin: 45, ethereum: 20, riskLevel: 'Dynamique', objective: 'Renforcer le PEA avec une crypto optionnelle toujours contrôlée.' },
-  { total: 500, etfMonde: 400, bitcoin: 70, ethereum: 30, riskLevel: 'Dynamique', objective: 'Construire un patrimoine financier structuré.' },
-  { total: 1000, etfMonde: 800, bitcoin: 150, ethereum: 50, riskLevel: 'Dynamique avec pilotage', objective: 'Piloter une stratégie patrimoniale complète et documentée.' },
+  { total: 50, etfMonde: 45, bitcoin: 5, ethereum: 0, riskLevel: 'Dynamique', objective: "Installer l'habitude avec un cœur ETF à 90 % et une crypto strictement optionnelle." },
+  { total: 75, etfMonde: 70, bitcoin: 5, ethereum: 0, riskLevel: 'Dynamique', objective: 'Consolider la régularité avec une poche crypto inférieure à 10 %.' },
+  { total: 100, etfMonde: 90, bitcoin: 7, ethereum: 3, riskLevel: 'Dynamique', objective: 'Construire un socle ETF à 90 %, avec 0 % crypto toujours possible.' },
+  { total: 150, etfMonde: 135, bitcoin: 10, ethereum: 5, riskLevel: 'Dynamique', objective: 'Accélérer progressivement sans dépasser 10 % de crypto.' },
+  { total: 200, etfMonde: 180, bitcoin: 14, ethereum: 6, riskLevel: 'Dynamique', objective: 'Renforcer le cœur ETF tout en plafonnant la poche spéculative.' },
+  { total: 300, etfMonde: 270, bitcoin: 20, ethereum: 10, riskLevel: 'Dynamique', objective: 'Renforcer le PEA avec une crypto optionnelle plafonnée à 10 %.' },
+  { total: 500, etfMonde: 450, bitcoin: 35, ethereum: 15, riskLevel: 'Dynamique', objective: 'Construire un patrimoine structuré autour d’un cœur ETF majoritaire.' },
+  { total: 1000, etfMonde: 900, bitcoin: 70, ethereum: 30, riskLevel: 'Dynamique avec pilotage', objective: 'Piloter une stratégie documentée avec une poche crypto plafonnée.' },
 ] as const;
 
 const percent = (part: number, total: number) => Math.round((part / total) * 1000) / 10;

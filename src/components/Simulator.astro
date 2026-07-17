@@ -35,6 +35,7 @@
 </div>
 <script>
   import { trackEvent } from '../utils/analytics';
+  import { annualRateToMonthlyRate } from '../utils/compound';
   const root = document.querySelector('[data-simulator]');
   const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   function syncScenario(){
@@ -50,7 +51,7 @@
     const annualRate = Number(root.querySelector('[data-input="rate"]')?.value || 0) / 100;
     const annualFees = Number(root.querySelector('[data-input="fees"]')?.value || 0) / 100;
     const annualInflation = Number(root.querySelector('[data-input="inflation"]')?.value || 0) / 100;
-    const monthlyRate = (annualRate - annualFees) / 12;
+    const monthlyRate = annualRateToMonthlyRate(annualRate - annualFees);
     const years = Number(root.querySelector('[data-input="years"]')?.value || 0);
     let capital = initial;
     const points = [];
