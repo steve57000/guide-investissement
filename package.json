@@ -3,7 +3,9 @@
     "dev": "astro dev",
     "build": "node scripts/generate-sitemap.mjs && astro build",
     "preview": "astro preview",
+    "check": "npm test && npm run build && npm run verify:dist",
     "test": "npm run verify:wizard && npm run verify:site",
+    "verify:dist": "node scripts/verify-dist.mjs",
     "verify:wizard": "node scripts/verify-wizard.mjs",
     "verify:site": "node scripts/verify-site.mjs"
   },

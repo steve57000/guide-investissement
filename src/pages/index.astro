@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PlanCards from '../components/PlanCards.astro';
 import Simulator from '../components/Simulator.astro';
 import { allocations } from '../data/allocations';
+import { editorialReview } from '../data/editorial';
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path = '') => `${baseUrl}${path.replace(/^\/+/, '')}`;
 const starterAllocation = allocations.find(({ total }) => total === 50) ?? allocations[0];
@@ -19,8 +20,8 @@ const dashboardRows = [
   <div class="hero-copy">
     <div class="eyebrow">2026–2055 • Patrimoine progressif</div>
     <h1>Construire un patrimoine, dès 50 € par mois.</h1>
-    <p>Un guide concret pour prioriser le PEA, comparer les plateformes, cadrer une petite poche crypto et tester des hypothèses de rendement sans confondre simulation et promesse.</p>
-    <div class="actions"><a class="btn" href={withBase('commencer-50')}>Commencer avec 50 €</a><a class="btn secondary" href={withBase('epargne-securite')}>Épargne de sécurité</a><a class="btn secondary" href={withBase('enveloppes')}>Enveloppes</a><a class="btn secondary" href={withBase('profil-allocation')}>Profil & allocation</a><a class="btn secondary" href={withBase('plateformes')}>Comparer les plateformes</a><a class="btn secondary" href={withBase('simulations')}>Tester une simulation</a><a class="btn secondary" href={withBase('faq')}>FAQ</a><a class="btn secondary" href={withBase('glossaire')}>Glossaire</a><a class="btn secondary" href={withBase('export-pdf')}>Exporter en PDF</a></div>
+    <p>Un guide concret pour sécuriser le budget, étudier le PEA, comparer les plateformes et tester des hypothèses sans confondre simulation et promesse. La crypto reste facultative et plafonnée à 10 % dans les exemples.</p>
+    <div class="actions"><a class="btn" href={withBase('assistant')}>Construire mon plan</a><a class="btn secondary" href={withBase('commencer-50')}>Commencer avec 50 €</a><a class="btn secondary" href={withBase('simulations')}>Tester une simulation</a></div>
   </div>
   <aside class="hero-dashboard" aria-label="Exemple de plan à 50 euros par mois">
     <div class="dashboard-topline"><span class="badge">Plan {euro(starterAllocation.total)}/mois</span><strong>Allocation simple</strong></div>
@@ -32,10 +33,14 @@ const dashboardRows = [
         <i style={`--w:${percentage}%`}></i>
       </div>
     ))}
-    <p class="muted">Un point de départ pédagogique : enveloppe lisible, frais surveillés, crypto volontairement limitée.</p>
+    <p class="muted">Un exemple dynamique et pédagogique : cœur ETF à 90 %, frais surveillés et crypto facultative.</p>
   </aside>
 </section>
-<section class="section plan-section section-wide"><div class="section-head"><div><p class="eyebrow">Plan recommandé</p><h2>Une progression simple : ETF d’abord, crypto limitée, suivi régulier.</h2></div><p class="muted">Ces exemples sont pédagogiques : ils doivent être adaptés à votre épargne de sécurité, votre fiscalité et votre tolérance au risque.</p></div><PlanCards /><div class="actions"><a class="btn" href={withBase('plateformes')}>Voir les plateformes</a><a class="btn secondary" href={withBase('simulations')}>Voir les simulations</a></div></section>
+<aside class="trust-strip" aria-label="État de vérification du guide">
+  <span><strong>Revu le <time datetime={editorialReview.isoDate}>{editorialReview.label}</time></strong>{editorialReview.scope}</span>
+  <a href={withBase('fiabilite')}>Voir la méthode de vérification</a>
+</aside>
+<section class="section plan-section section-wide"><div class="section-head"><div><p class="eyebrow">Repères de départ</p><h2>ETF majoritaire, crypto facultative à 10 % maximum, suivi régulier.</h2></div><p class="muted">Ces exemples restent dynamiques et pédagogiques : ils doivent être adaptés à l’épargne de sécurité, à la fiscalité et à la capacité de supporter une baisse.</p></div><PlanCards /><div class="actions"><a class="btn" href={withBase('plateformes')}>Voir les plateformes</a><a class="btn secondary" href={withBase('simulations')}>Voir les simulations</a></div></section>
 <section class="section grid home-principles"><article class="card"><span class="badge">PEA</span><h3>Priorité aux enveloppes françaises</h3><p class="muted">Le PEA est à étudier en premier pour les ETF éligibles avant de multiplier les comptes. <a href={withBase('enveloppes')}>Comparer les enveloppes</a>.</p></article><article class="card"><span class="badge">CTO</span><h3>Comparer avant d’ouvrir</h3><p class="muted">Frais, IFU, investissement programmé et simplicité fiscale comptent autant que l’interface.</p></article><article class="card"><span class="badge">Crypto</span><h3>Poche volontairement limitée</h3><p class="muted">Bitcoin et Ethereum peuvent être inclus uniquement comme petite poche optionnelle, avec une volatilité acceptée ; 0 % crypto reste cohérent.</p></article></section>
 
 

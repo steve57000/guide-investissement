@@ -14,6 +14,12 @@ export type CompoundProjection = {
   theoreticalGains: number;
 };
 
+export function annualRateToMonthlyRate(annualRate: number): number {
+  if (!Number.isFinite(annualRate)) return 0;
+  if (annualRate <= -1) return -1;
+  return Math.pow(1 + annualRate, 1 / 12) - 1;
+}
+
 export function calculateCompoundProjection({
   monthly,
   years,
@@ -24,7 +30,7 @@ export function calculateCompoundProjection({
 }: CompoundProjectionInput): CompoundProjection {
   const months = Math.max(0, Math.round(years * 12));
   const netAnnualRate = annualRate - annualFees;
-  const monthlyRate = netAnnualRate / 12;
+  const monthlyRate = annualRateToMonthlyRate(netAnnualRate);
   let capital = initial;
 
   for (let month = 1; month <= months; month += 1) {
