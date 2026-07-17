@@ -8,9 +8,9 @@ const outDir = resolve('.wizard-verify');
 rmSync(outDir, { recursive: true, force: true });
 
 execFileSync(
-  'npx',
+  process.execPath,
   [
-    'tsc',
+    resolve('node_modules/typescript/bin/tsc'),
     '--ignoreConfig',
     '--target',
     'ES2022',
